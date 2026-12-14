@@ -7,6 +7,14 @@ on:
         description: 'Translation engine (argos or google or none)'
         required: false
         default: 'argos'
+      publish_only:
+        description: 'Only publish existing artifact to Release (skip build)'
+        required: false
+        default: 'false'
+      run_id:
+        description: 'Run ID to publish from (when publish_only=true)'
+        required: false
+        default: '49357069620'
   push:
     branches:
       - arena/9b70769f-teste
@@ -19,6 +27,7 @@ permissions:
 
 jobs:
   build:
+    if: ${{ github.event.inputs.publish_only != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -210,3 +219,49 @@ jobs:
           name: Succumate_v1.04.06_PT-BR
           path: work/Succumate_v1.04.06_PT-BR.apk
           retention-days: 14
+
+  publish_only:
+    if: ${{ github.event.inputs.publish_only == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download artifact from build run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          RUN_ID="${{ github.event.inputs.run_id || '49357069620' }}"
+          mkdir -p work
+          gh run download "$RUN_ID" --repo "${{ github.repository }}" --name "Succumate_v1.04.06_PT-BR" --dir work
+          ls -lh work/
+          APK=$(find work -name '*.apk' | head -1)
+          if [ -z "$APK" ]; then
+            echo "APK not found"
+            exit 1
+          fi
+          echo "APK=$APK"
+          ls -lh "$APK"
+          # normalize name
+          cp "$APK" work/Succumate_v1.04.06_PT-BR.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          APK="work/Succumate_v1.04.06_PT-BR.apk"
+          TAG="ptbr-v1.04.06"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --repo "${{ github.repository }}" --clobber
+            gh release edit "$TAG" --repo "${{ github.repository }}" --title "Succumate v1.04.06 PT-BR" --notes "APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar)."
+          else
+            gh release create "$TAG" "$APK" \
+              --repo "${{ github.repository }}" \
+              --title "Succumate v1.04.06 PT-BR" \
+              --notes "APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar)." \
+              --latest=false
+          fi
+          echo "RELEASE_URL=$(gh release view "$TAG" --repo "${{ github.repository }}" --json url --jq .url)"
