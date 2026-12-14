@@ -1,0 +1,57 @@
+name: Publish APK to Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run ID to download artifact from'
+        required: false
+        default: '49357069620'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download artifact from build run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          RUN_ID="${{ github.event.inputs.run_id || '49357069620' }}"
+          mkdir -p work
+          gh run download "$RUN_ID" --repo "${{ github.repository }}" --name "Succumate_v1.04.06_PT-BR" --dir work
+          ls -lh work/
+          # find the apk
+          APK=$(find work -name '*.apk' | head -1)
+          if [ -z "$APK" ]; then
+            echo "APK not found"
+            exit 1
+          fi
+          echo "APK=$APK"
+          ls -lh "$APK"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          APK=$(find work -name '*.apk' | head -1)
+          TAG="ptbr-v1.04.06"
+          # create or update release
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --repo "${{ github.repository }}" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --repo "${{ github.repository }}" \
+              --title "Succumate v1.04.06 PT-BR" \
+              --notes "APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar)." \
+              --latest=false
+          fi
+          echo "RELEASE_URL=$(gh release view "$TAG" --repo "${{ github.repository }}" --json url --jq .url)"
