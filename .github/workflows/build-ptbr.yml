@@ -21,6 +21,7 @@ on:
     paths:
       - '.github/workflows/build-ptbr.yml'
       - 'tools/translate_game.py'
+      - 'extracted/**'
 
 permissions:
   contents: write
