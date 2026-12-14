@@ -1,0 +1,145 @@
+name: Extract APK strings
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/9b70769f-teste
+    paths:
+      - '.github/workflows/extract.yml'
+      - 'tools/extract_strings.py'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install apktool and deps
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y wget curl unzip python3
+          APKTOOL_VERSION=2.9.3
+          wget -q -O /usr/local/bin/apktool https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool
+          wget -q -O /usr/local/bin/apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+          chmod +x /usr/local/bin/apktool
+          apktool --version
+
+      - name: Download APK from MediaFire
+        run: |
+          set -euxo pipefail
+          mkdir -p work
+          python3 - <<'PY'
+          import urllib.request, re, sys, os
+
+          page_url = "https://www.mediafire.com/file/vr43fsv31lqo4ln/Succumate_v1.04.06_Eng.apk/file"
+          headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
+          req = urllib.request.Request(page_url, headers=headers)
+          html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", errors="ignore")
+          # Try multiple patterns
+          patterns = [
+              r'aria-label="Download file"[^>]*href="([^"]+)"',
+              r'href="([^"]+)"[^>]*id="downloadButton"',
+              r'id="downloadButton"[^>]*href="([^"]+)"',
+              r'href="(https://download[^"]+)"',
+              r'(https://download\d+\.mediafire\.com/[^\s"\'<>]+)',
+          ]
+          url = None
+          for pat in patterns:
+              m = re.search(pat, html, re.IGNORECASE|re.DOTALL)
+              if m:
+                  url = m.group(1).replace('&amp;', '&')
+                  if 'mediafire.com' in url:
+                      break
+          if not url:
+              # save debug
+              with open('work/mf_debug.html','w') as f: f.write(html[:100000])
+              print('DIRECT LINK NOT FOUND - saved debug')
+              # last resort: print all hrefs containing download
+              for m in re.finditer(r'href="([^"]+)"', html):
+                  if 'download' in m.group(1).lower():
+                      print('CANDIDATE:', m.group(1)[:200])
+              sys.exit(1)
+          print("DIRECT_URL=" + url[:150])
+          # download
+          req2 = urllib.request.Request(url, headers=headers)
+          data = urllib.request.urlopen(req2, timeout=300).read()
+          with open("work/original.apk", "wb") as f:
+              f.write(data)
+          print("SIZE=" + str(len(data)))
+          PY
+          ls -lh work/original.apk
+          file work/original.apk
+
+      - name: Decode APK with apktool
+        run: |
+          set -euxo pipefail
+          apktool d work/original.apk -o work/decoded -f
+          echo "=== decoded top ==="
+          ls -la work/decoded/ | head -40
+          echo "=== res dirs ==="
+          ls work/decoded/res/ | head -40 || true
+          echo "=== assets ==="
+          find work/decoded/assets -type f | head -60 || true
+
+      - name: Extract translatable strings
+        run: |
+          set -euxo pipefail
+          python3 tools/extract_strings.py work/decoded work/strings_dump.json work/strings_report.txt
+          echo "=== report ==="
+          head -160 work/strings_report.txt
+          echo "==="
+          wc -c work/strings_dump.json
+
+      - name: Commit extracted strings to repo
+        run: |
+          set -euxo pipefail
+          mkdir -p extracted
+          cp work/strings_dump.json extracted/strings_dump.json
+          cp work/strings_report.txt extracted/strings_report.txt
+          # also copy the decoded resources for reference (only xml/json/txt - no binaries)
+          rm -rf extracted/res extracted/assets
+          mkdir -p extracted/res
+          cd work/decoded
+          find res -name 'strings.xml' -o -name 'arrays.xml' -o -name 'plurals.xml' | while read f; do
+            mkdir -p "../../extracted/$(dirname "$f")"
+            cp "$f" "../../extracted/$f"
+          done
+          # copy translatable assets (text-like)
+          if [ -d assets ]; then
+            find assets -type f \( -name '*.json' -o -name '*.txt' -o -name '*.xml' -o -name '*.csv' -o -name '*.js' -o -name '*.html' -o -name '*.ini' -o -name '*.cfg' -o -name '*.properties' -o -name '*.lang' -o -name '*.po' -o -name '*.strings' -o -name '*.yml' -o -name '*.yaml' -o -name '*.rpy' -o -name '*.rpyc' \) | while read f; do
+              mkdir -p "../../extracted/$(dirname "$f")"
+              cp "$f" "../../extracted/$f"
+            done
+          fi
+          cd /home/runner/work/Teste/Teste
+          git config user.name "arena-bot"
+          git config user.email "arena-bot@users.noreply.github.com"
+          git add extracted/
+          git status
+          git commit -m "Extract strings from Succumate v1.04.06_Eng.apk" || echo "nothing to commit"
+          git push origin HEAD:${{ github.ref_name }}
+
+      - name: Upload decoded APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: decoded-apk-info
+          path: |
+            work/strings_dump.json
+            work/strings_report.txt
+            work/decoded/apktool.yml
+            work/decoded/AndroidManifest.xml
+          retention-days: 7
