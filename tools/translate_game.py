@@ -339,58 +339,50 @@ def batch_translate_collected(batch_size=20, sep='\n[[[S]]]\n'):
 
 # RPG Maker escape codes: \C[n], \I[n], \V[n], \N[n], \P[n], \G, \\, \$, \., \|, \!, \>, \<, \^, \{, \}
 # Also MPP_MessageEX uses \n as name-window separator (literal backslash+n)
-# We must protect these from the translator.
+# We protect these by splitting text into code/text segments and translating only text segments.
 
-ESCAPE_RE = re.compile(
-    r'\\[CIVNPGBgiwWc$.\|!><^{}\\]'      # single-letter escapes like \C, \G, \\, \$
-    r'(?:\[\d+\])?'                          # optional [n]
-    r'|\\n'                                   # \n name separator (backslash + n)
+CODE_PATTERN = re.compile(
+    r'\\(?:C|I|V|N|P|G|c|i|v|n|p|g)\[\d+\]'  # \C[n], \I[n], etc.
+    r'|\\[.$|!><^{}\\]'                          # \. \| \! etc. and \\
+    r'|\\n'                                       # \n (name separator in MPP)
+    r'|%[1-4]'                                    # %1-%4 placeholders
 )
 
-# But wait - need to be careful not to eat \n as part of something else.
-# Better: build a more specific pattern.
+def split_codes(text):
+    """Split text into [("text", str), ("code", str), ...] segments."""
+    segments = []
+    last = 0
+    for m in CODE_PATTERN.finditer(text):
+        if m.start() > last:
+            segments.append(("text", text[last:m.start()]))
+        segments.append(("code", m.group(0)))
+        last = m.end()
+    if last < len(text):
+        segments.append(("text", text[last:]))
+    if not segments:
+        segments.append(("text", text))
+    return segments
 
-def protect_escapes(text):
-    """Replace escape codes with placeholders. Returns (protected_text, mapping)."""
-    mapping = []
-    def repl(m):
-        idx = len(mapping)
-        mapping.append(m.group(0))
-        return f"__XC{idx}__"
-    # Order matters: longer patterns first
-    pattern = re.compile(
-        r'\\(?:C|I|V|N|P|G|c|i|v|n|p|g)\[\d+\]'  # \C[n], \I[n], etc.
-        r'|\\[.$|!><^{}\\]'                          # \. \| \! etc. and \\
-        r'|\\n'                                       # \n (name separator in MPP)
-    )
-    protected = pattern.sub(repl, text)
-    return protected, mapping
+def translate_text_preserving_codes(text):
+    """Translate text while preserving escape codes by splitting into segments."""
+    if not text or not isinstance(text, str):
+        return text
+    if not CODE_PATTERN.search(text):
+        return translate_plain(text)
 
-def restore_escapes(text, mapping):
-    for idx, val in enumerate(mapping):
-        text = text.replace(f"__XC{idx}__", val)
-        # also handle cases where translator messed with spacing/case
-        text = text.replace(f"__XC{idx} __", val + " ")
-        text = text.replace(f"__ XC{idx}__", " " + val)
-        text = text.replace(f"__xc{idx}__", val)
-    return text
-
-# Also protect %1, %2, %3, %4
-PERCENT_RE = re.compile(r'%[1-4]')
-
-def protect_percents(text):
-    mapping = []
-    def repl(m):
-        idx = len(mapping)
-        mapping.append(m.group(0))
-        return f"__XP{idx}__"
-    return PERCENT_RE.sub(repl, text), mapping
-
-def restore_percents(text, mapping):
-    for idx, val in enumerate(mapping):
-        text = text.replace(f"__XP{idx}__", val)
-        text = text.replace(f"__xp{idx}__", val)
-    return text
+    segments = split_codes(text)
+    out = []
+    for kind, seg in segments:
+        if kind == "code":
+            out.append(seg)
+        else:
+            if seg == "":
+                out.append(seg)
+            elif not re.search(r'[A-Za-z\u00C0-\u024F\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]', seg):
+                out.append(seg)
+            else:
+                out.append(translate_plain(seg))
+    return "".join(out)
 
 # Protect script-like condition prefixes in choices: if(condition) or en(condition)
 COND_PREFIX_RE = re.compile(r'^(if\s*\(.*?\)|en\s*\(.*?\))', re.DOTALL)
@@ -402,27 +394,27 @@ def split_choice_condition(text):
         return m.group(1), text[m.end():]
     return "", text
 
+# Manual overrides for specific strings that MT handles badly.
+# Keys and values are the exact string values as they appear in JSON (backslash escapes are literal chars).
+MANUAL_TEXT_OVERRIDES = {
+    r"\>\>Select difficulty\n [←] Easy   - Easy quota. Plenty of time.\n [→] Normal - Challenging quota. Normal difficulty.\^\n \C[14]Use the arrow keys to select difficulty!\^":
+        r"\>\>Selecione a dificuldade\n [←] Fácil   - Cota fácil. Mais tempo.\n [→] Normal - Cota desafiadora. Dificuldade normal.\^\n \C[14]Use as setas para selecionar a dificuldade!\^",
+}
+
 def translate_text(text):
     """Translate a single text string, preserving escape codes and %n."""
     if not text or not isinstance(text, str):
         return text
+    if text in MANUAL_TEXT_OVERRIDES:
+        return MANUAL_TEXT_OVERRIDES[text]
     stripped = text.strip()
     if not stripped:
         return text
     # no letters to translate?
-    if not re.search(r'[A-Za-z]', stripped):
-        # but might be Japanese-only; check
-        if not re.search(r'[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]', stripped):
-            return text
-    # protect
+    if not re.search(r'[A-Za-z\u00C0-\u024F\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]', stripped):
+        return text
     cond, body = split_choice_condition(text)
-    body, esc_map = protect_escapes(body)
-    body, pct_map = protect_percents(body)
-    # translate
-    translated = translate_plain(body)
-    # restore
-    translated = restore_percents(translated, pct_map)
-    translated = restore_escapes(translated, esc_map)
+    translated = translate_text_preserving_codes(body)
     return cond + translated
 
 def translate_text_line_preserve_name(text):
@@ -574,6 +566,9 @@ def wrap_plain_body(body, max_len=58):
 def wrap_text_line(text, max_len=58):
     """If a translated 401 line is too long, split into multiple lines. Returns list."""
     if not text or not isinstance(text, str):
+        return [text]
+    # If the line already contains multiple \n line breaks, it's preformatted; don't break it.
+    if text.count('\\n') >= 2:
         return [text]
     if visible_len(text) <= max_len:
         return [text]

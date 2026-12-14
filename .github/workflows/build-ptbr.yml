@@ -221,6 +221,19 @@ jobs:
           path: work/Succumate_v1.04.06_PT-BR.apk
           retention-days: 14
 
+      - name: Publish to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          TAG="ptbr-v1.04.06"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" work/Succumate_v1.04.06_PT-BR.apk --repo "${{ github.repository }}" --clobber
+            gh release edit "$TAG" --repo "${{ github.repository }}" --title "Succumate v1.04.06 PT-BR" --notes "APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar). Download direto do APK abaixo (não precisa extrair ZIP)."
+          else
+            gh release create "$TAG" work/Succumate_v1.04.06_PT-BR.apk               --repo "${{ github.repository }}"               --title "Succumate v1.04.06 PT-BR"               --notes "APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar). Download direto do APK abaixo (não precisa extrair ZIP)."               --latest=false
+          fi
+
   publish_only:
     if: ${{ github.event.inputs.publish_only == 'true' }}
     runs-on: ubuntu-latest
