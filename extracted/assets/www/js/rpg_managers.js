@@ -170,7 +170,7 @@ DataManager.extractMetadata = function (data) {
 
 DataManager.checkError = function () {
     if (DataManager._errorUrl) {
-        throw new Error('Failed to load: ' + DataManager._errorUrl);
+        throw new Error('Falha ao carregar: ' + DataManager._errorUrl);
     }
 };
 
@@ -1514,7 +1514,7 @@ AudioManager.checkErrors = function () {
 
 AudioManager.checkWebAudioError = function (webAudio) {
     if (webAudio && webAudio.isError()) {
-        throw new Error('Failed to load: ' + webAudio.url);
+        throw new Error('Falha ao carregar: ' + webAudio.url);
     }
 };
 
@@ -1852,7 +1852,7 @@ SceneManager.shouldUseCanvasRenderer = function () {
 
 SceneManager.checkWebGL = function () {
     if (!Graphics.hasWebGL()) {
-        throw new Error('Your browser does not support WebGL.');
+        throw new Error('Seu navegador não suporta WebGL.');
     }
 };
 
@@ -1865,7 +1865,7 @@ SceneManager.checkFileAccess = function () {
 SceneManager.initAudio = function () {
     const noAudio = Utils.isOptionValid('noaudio');
     if (!WebAudio.initialize(noAudio) && !noAudio) {
-        throw new Error('Your browser does not support Web Audio API.');
+        throw new Error('Seu navegador não suporta a API de Web Audio.');
     }
 };
 
@@ -2821,7 +2821,7 @@ PluginManager.setup = function (plugins) {
 PluginManager.checkErrors = function () {
     const url = this._errorUrls.shift();
     if (url) {
-        throw new Error('Failed to load: ' + url);
+        throw new Error('Falha ao carregar: ' + url);
     }
 };
 

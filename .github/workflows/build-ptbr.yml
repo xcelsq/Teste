@@ -180,9 +180,9 @@ jobs:
           ENGINE: ${{ github.event.inputs.engine || 'argos' }}
         run: |
           set -euxo pipefail
-          # Apply bugfixes/UI patches (no MT)
-          python3 tools/translate_game.py work/decoded --engine none --only system,actors,android,html,js
-          # Translate remaining big text (Maps/Troops for now; CommonEvents curated in repo)
+          # Apply bugfixes/UI patches and logic/override normalization (no MT)
+          python3 tools/translate_game.py work/decoded --engine none --only system,actors,android,html,js,common
+          # Translate remaining big text with MT (CommonEvents curated in repo for now)
           python3 tools/translate_game.py work/decoded --engine "$ENGINE" --only maps,troops
           echo "Translation done."
 

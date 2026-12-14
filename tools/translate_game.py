@@ -191,6 +191,49 @@ _translate_call_count = 0
 _collect_mode = False
 _collected = []
 
+# Common Portuguese words/tokens used to detect already-translated strings.
+_PT_WORD_TOKENS = [
+    " você", " voce", " não", " nao ", "ção", "ções", " uma ", " um ",
+    " seu ", " sua ", " meu ", " minha ", " com ", " para ", " está",
+    " estão", " sao ", " são ", " foi ", " tem ", " ele ", " ela ",
+    " isso", " isto", " aqui", " muito", " bem ", " mas ", " sem ",
+    " até", " ate ", " já ", " também", " tambem", " quando", " onde",
+    " depois", " antes", " agora", " tudo", " nada", " pouco", " mais ",
+    " menos", " melhor", " pior", " porque", " então", " entao", " dela",
+    " dele", " deles", " delas", " obrigado", " obrigada", " desculp",
+    " dinheiro", " trabalho", " ninguém", " ninguem", " energia",
+    " fome", " sono", " vigor", " direito", " esquerdo", " obrigado",
+    " preciso", " consigo", " quero", " quer ", " pode ", " posso",
+    " fazer", " vamos", " hoje", " amanhã", " amanha", " tarde", " noite",
+    " manhã", " manha",
+]
+_PT_SHORT_MENU = {
+    "sim", "não", "nao", "sair", "voltar", "dormir", "comer", "beber",
+    "falar", "comprar", "vender", "usar", "ver", "ir", "salvar",
+    "cancelar", "confirmar", "continuar", "fechar", "abrir", "pegar",
+    "largar", "entrar", "sentar", "levantar", "esperar", "pensar",
+    "olhar", "descansar", "treinar", "trabalhar", "estudar", "ler",
+    "cozinhar", "limpar", "tomar banho", "nadar", "correr", "andar",
+    "sentir", "cheirar", "lamber", "nenhum", "pronto", "feito",
+    "configurações", "status", "opções", "opcoes",
+}
+
+def already_portuguese(text: str) -> bool:
+    """Heuristic: True when text already looks like pt-BR (avoid MT mangling)."""
+    if not isinstance(text, str) or not text:
+        return False
+    if not re.search(r"[A-Za-zÀ-ÿ]", text):
+        return True
+    # Portuguese-specific diacritics/cedilla are a strong signal (source is English).
+    if re.search(r"[ãõçÃÕÇáéíóúàêôâîûÁÉÍÓÚÀÊÔÂÎÛ]", text):
+        return True
+    stripped = text.strip().lower()
+    if stripped in _PT_SHORT_MENU:
+        return True
+    sl = " " + stripped + " "
+    hits = sum(1 for tok in _PT_WORD_TOKENS if tok in sl)
+    return hits >= 2
+
 def translate_plain(text):
     """Translate plain English text to pt-BR. Returns translated text."""
     global _translate_call_count
@@ -217,6 +260,10 @@ def translate_plain(text):
     if stripped in LOGIC_STRING_OVERRIDES and text.strip() == text:
         _cache[text] = LOGIC_STRING_OVERRIDES[stripped]
         return _cache[text]
+    # Already translated (curated/manual pass) — avoid MT mangling.
+    if already_portuguese(text):
+        _cache[text] = text
+        return text
 
     if _collect_mode:
         _collected.append(text)
