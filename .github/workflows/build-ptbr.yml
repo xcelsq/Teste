@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       engine:
-        description: 'Translation engine (google or argos or none)'
+        description: 'Translation engine (argos or google or none)'
         required: false
-        default: 'google'
+        default: 'argos'
   push:
     branches:
       - arena/9b70769f-teste
@@ -39,15 +39,29 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y wget curl unzip python3 python3-pip zipalign || sudo apt-get install -y wget curl unzip python3 python3-pip
           python3 -m pip install --upgrade pip
-          python3 -m pip install deep-translator
+          python3 -m pip install argostranslate deep-translator
           APKTOOL_VERSION=2.9.3
           wget -q -O /usr/local/bin/apktool https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool
           wget -q -O /usr/local/bin/apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
           chmod +x /usr/local/bin/apktool
           apktool --version
           echo "JAVA:"; java -version || true
-          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-}" 
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-}"
           echo "ANDROID_HOME=${ANDROID_HOME:-}"
+
+      - name: Install Argos EN->PT model
+        run: |
+          set -euxo pipefail
+          python3 - <<'PY'
+          import argostranslate.package, argostranslate.translate
+          argostranslate.package.update_package_index()
+          available = argostranslate.package.get_available_packages()
+          pkg = next(p for p in available if p.from_code == 'en' and p.to_code == 'pt')
+          print('Downloading', pkg)
+          path = pkg.download()
+          argostranslate.package.install_from_path(path)
+          print('Installed. Languages:', [(l.code, l.name) for l in argostranslate.translate.get_installed_languages()])
+          PY
 
       - name: Download APK from MediaFire
         run: |
@@ -100,7 +114,7 @@ jobs:
 
       - name: Translate to PT-BR
         env:
-          ENGINE: ${{ github.event.inputs.engine || 'google' }}
+          ENGINE: ${{ github.event.inputs.engine || 'argos' }}
         run: |
           set -euxo pipefail
           python3 tools/translate_game.py work/decoded --engine "$ENGINE"

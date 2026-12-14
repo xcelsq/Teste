@@ -288,41 +288,46 @@ def batch_translate_collected(batch_size=20, sep='\n[[[S]]]\n'):
             break
         batch_num += 1
         joined = sep.join(batch)
-        try:
-            _translate_call_count += 1
-            if _translate_call_count % 20 == 0:
-                time.sleep(0.2)
-            translated_joined = _translator.translate(joined)
-            parts = translated_joined.split(sep.strip())
-            if len(parts) != len(batch):
-                # try alternative split
-                parts = re.split(r'\s*\[\[\[\s*S\s*\]\]\]\s*', translated_joined)
-            if len(parts) == len(batch):
-                for src, dst in zip(batch, parts):
-                    dst = dst.strip('\n')
-                    if dst.strip() == '':
-                        dst = src
-                    _cache[src] = dst
-            else:
-                # fallback: translate individually
-                print(f"  WARN batch split mismatch ({len(parts)} vs {len(batch)}), falling back to individual", file=sys.stderr)
-                for src in batch:
-                    if src in _cache:
-                        continue
-                    try:
-                        _cache[src] = _translator.translate(src)
-                        time.sleep(0.05)
-                    except Exception:
-                        _cache[src] = src
-        except Exception as e:
-            print(f"  WARN batch failed: {e}", file=sys.stderr)
+        success = False
+        for attempt in range(3):
+            try:
+                _translate_call_count += 1
+                time.sleep(0.4)  # rate-limit friendly
+                translated_joined = _translator.translate(joined)
+                parts = translated_joined.split(sep.strip())
+                if len(parts) != len(batch):
+                    parts = re.split(r'\s*\[\[\[\s*S\s*\]\]\]\s*', translated_joined)
+                if len(parts) == len(batch):
+                    for src, dst in zip(batch, parts):
+                        dst = dst.strip('\n')
+                        if dst.strip() == '':
+                            dst = src
+                        _cache[src] = dst
+                    success = True
+                    break
+                else:
+                    print(f"  WARN batch split mismatch ({len(parts)} vs {len(batch)}) attempt {attempt+1}", file=sys.stderr)
+                    time.sleep(1)
+            except Exception as e:
+                print(f"  WARN batch failed (attempt {attempt+1}): {e}", file=sys.stderr)
+                time.sleep(5 * (attempt + 1))
+        if not success:
+            # fallback: translate individually with backoff
+            print(f"  Fallback to individual for batch of {len(batch)}", file=sys.stderr)
             for src in batch:
                 if src in _cache:
                     continue
-                try:
-                    _cache[src] = _translator.translate(src)
-                    time.sleep(0.05)
-                except Exception:
+                ok = False
+                for attempt in range(3):
+                    try:
+                        time.sleep(0.5)
+                        _cache[src] = _translator.translate(src)
+                        ok = True
+                        break
+                    except Exception as e2:
+                        print(f"  WARN individual failed (attempt {attempt+1}): {e2} | {src[:60]}", file=sys.stderr)
+                        time.sleep(5 * (attempt + 1))
+                if not ok:
                     _cache[src] = src
         if batch_num % 25 == 0:
             print(f"    ... batch {batch_num}, {i}/{len(unique)} strings")
@@ -1214,7 +1219,7 @@ def process_all(decoded_dir, only, save=True, skip_js=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('decoded_dir', help='Path to decoded apktool directory')
-    ap.add_argument('--engine', default='google', choices=['argos','google','none'])
+    ap.add_argument('--engine', default='argos', choices=['argos','google','none'])
     ap.add_argument('--skip-js', action='store_true')
     ap.add_argument('--only', default='', help='Comma-separated list: system,actors,items,skills,weapons,armors,classes,enemies,states,mapinfos,troops,maps,common,android,html,js')
     ap.add_argument('--no-batch', action='store_true', help='Disable batch pre-translation pass')
