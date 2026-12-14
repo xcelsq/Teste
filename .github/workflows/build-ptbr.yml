@@ -233,19 +233,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euxo pipefail
+          set -euo pipefail
           RUN_ID="${{ github.event.inputs.run_id || '49357069620' }}"
           mkdir -p work
-          gh run download "$RUN_ID" --repo "${{ github.repository }}" --name "Succumate_v1.04.06_PT-BR" --dir work
+          echo "Listing artifacts for run $RUN_ID..."
+          gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}/artifacts" --jq '.artifacts[] | {name,id,size_in_bytes,expired,archive_download_url}'
+          echo "Downloading..."
+          # Try gh run download first
+          if gh run download "$RUN_ID" --repo "${{ github.repository }}" -n "Succumate_v1.04.06_PT-BR" -D work; then
+            echo "gh run download succeeded"
+          else
+            echo "gh run download failed, trying API curl..."
+            ART_ID=$(gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}/artifacts" --jq '.artifacts[] | select(.name=="Succumate_v1.04.06_PT-BR") | .id')
+            echo "ART_ID=$ART_ID"
+            curl -L -H "Authorization: Bearer $GH_TOKEN"               -H "Accept: application/vnd.github+json"               -o work/artifact.zip               "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/${ART_ID}/zip"
+            ls -lh work/
+            cd work && unzip -o artifact.zip && cd ..
+          fi
           ls -lh work/
           APK=$(find work -name '*.apk' | head -1)
           if [ -z "$APK" ]; then
             echo "APK not found"
+            find work -type f
             exit 1
           fi
           echo "APK=$APK"
           ls -lh "$APK"
-          # normalize name
           cp "$APK" work/Succumate_v1.04.06_PT-BR.apk
 
       - name: Publish release
