@@ -1,0 +1,44 @@
++ RUN_ID=49357069620
++ mkdir -p work
++ echo '=== Listing artifacts for run 49357069620 ==='
+=== Listing artifacts for run 49357069620 ===
++ gh api repos/xcelsq/Teste/actions/runs/49357069620/artifacts --jq '.artifacts[] | {name,id,size_in_bytes,expired,archive_download_url}'
+{"archive_download_url":"https://api.github.com/repos/xcelsq/Teste/actions/artifacts/16796495083/zip","expired":false,"id":16796495083,"name":"Succumate_v1.04.06_PT-BR","size_in_bytes":292757464}
++ API_RC=0
++ echo API_RC=0
+API_RC=0
++ echo '=== Downloading ==='
+=== Downloading ===
++ gh run download 49357069620 --repo xcelsq/Teste -n Succumate_v1.04.06_PT-BR -D work
++ DL_RC=0
++ echo DL_RC=0
+DL_RC=0
++ '[' 0 -ne 0 ']'
++ echo '=== Files ==='
+=== Files ===
++ find work -type f -ls
+  8280401 288128 -rw-r--r--   1 runner   runner   295040265 Dec 14 19:12 work/Succumate_v1.04.06_PT-BR.apk
+++ find work -name '*.apk'
+++ head -1
++ APK=work/Succumate_v1.04.06_PT-BR.apk
++ '[' -z work/Succumate_v1.04.06_PT-BR.apk ']'
++ echo APK=work/Succumate_v1.04.06_PT-BR.apk
+APK=work/Succumate_v1.04.06_PT-BR.apk
++ ls -lh work/Succumate_v1.04.06_PT-BR.apk
+-rw-r--r-- 1 runner runner 282M Dec 14 19:12 work/Succumate_v1.04.06_PT-BR.apk
++ cp work/Succumate_v1.04.06_PT-BR.apk work/Succumate_v1.04.06_PT-BR.apk
+cp: 'work/Succumate_v1.04.06_PT-BR.apk' and 'work/Succumate_v1.04.06_PT-BR.apk' are the same file
++ echo '=== Publishing release ==='
+=== Publishing release ===
++ TAG=ptbr-v1.04.06
++ gh release view ptbr-v1.04.06 --repo xcelsq/Teste
++ gh release create ptbr-v1.04.06 work/Succumate_v1.04.06_PT-BR.apk --repo xcelsq/Teste --title 'Succumate v1.04.06 PT-BR' --notes 'APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar). Download direto do APK abaixo (não precisa extrair ZIP).' --latest=false
+https://github.com/xcelsq/Teste/releases/tag/ptbr-v1.04.06
++ RC=0
++ echo RELEASE_RC=0
+RELEASE_RC=0
++ '[' 0 -eq 0 ']'
+++ gh release view ptbr-v1.04.06 --repo xcelsq/Teste --json url --jq .url
++ echo RELEASE_URL=https://github.com/xcelsq/Teste/releases/tag/ptbr-v1.04.06
+RELEASE_URL=https://github.com/xcelsq/Teste/releases/tag/ptbr-v1.04.06
++ echo PUBLISH_RESULT=SUCCESS
