@@ -432,7 +432,21 @@ def translate_text_preserving_codes(text):
             elif not re.search(r'[A-Za-z\u00C0-\u024F\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]', seg):
                 out.append(seg)
             else:
-                out.append(translate_plain(seg))
+                # Preserve leading/trailing whitespace to avoid glued words when
+                # MT returns trimmed segments around escape codes.
+                lead = len(seg) - len(seg.lstrip(' \t'))
+                trail = len(seg) - len(seg.rstrip(' \t'))
+                core = seg[lead:len(seg)-trail if trail else len(seg)]
+                if not core:
+                    out.append(seg)
+                else:
+                    translated = translate_plain(core)
+                    # Ensure we don't lose boundary spaces if MT trimmed them.
+                    if lead and not translated[:1].isspace():
+                        translated = seg[:lead] + translated
+                    if trail and not translated[-1:].isspace():
+                        translated = translated + seg[len(seg)-trail:]
+                    out.append(translated)
     return "".join(out)
 
 # Protect script-like condition prefixes in choices: if(condition) or en(condition)
