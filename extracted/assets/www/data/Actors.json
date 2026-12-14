@@ -1,0 +1,23 @@
+[
+null,
+{"battlerName":"","characterIndex":0,"characterName":"syu_1","classId":5,"equips":[0],"faceIndex":0,"faceName":"","id":1,"initialLevel":1,"maxLevel":99,"name":"You","nickname":"","note":"<equip slot: 1>\n<equip slot: 1>\n<equip slot: 2>","profile":"","traits":[{"code":51,"dataId":1,"value":1},{"code":52,"dataId":1,"value":1}]},
+{"battlerName":"","characterIndex":5,"characterName":"!Flame","classId":5,"equips":[0],"faceIndex":0,"faceName":"","id":2,"initialLevel":1,"maxLevel":99,"name":"Your soul","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":3,"initialLevel":1,"maxLevel":99,"name":"Sunday","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":4,"initialLevel":1,"maxLevel":99,"name":"Monday","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":5,"initialLevel":1,"maxLevel":99,"name":"Tuesday","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":6,"initialLevel":1,"maxLevel":99,"name":"Wednesday","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":7,"initialLevel":1,"maxLevel":99,"name":"Thursday","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":8,"initialLevel":1,"maxLevel":99,"name":"Friday","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":9,"initialLevel":1,"maxLevel":99,"name":"Saturday","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":10,"initialLevel":1,"maxLevel":99,"name":"-----------------","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":3,"characterName":"syu_1","classId":1,"equips":[0,0],"faceIndex":0,"faceName":"","id":11,"initialLevel":1,"maxLevel":99,"name":"Satou-san","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":4,"characterName":"syu_1","classId":1,"equips":[0,0],"faceIndex":0,"faceName":"","id":12,"initialLevel":1,"maxLevel":99,"name":"Kagami-san","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":6,"characterName":"syu_1","classId":1,"equips":[0,0],"faceIndex":0,"faceName":"","id":13,"initialLevel":1,"maxLevel":99,"name":"Nanjou-san","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":14,"initialLevel":1,"maxLevel":99,"name":"-----------------","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0,0],"faceIndex":0,"faceName":"","id":15,"initialLevel":1,"maxLevel":99,"name":"Your apartment","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0,0],"faceIndex":0,"faceName":"","id":16,"initialLevel":1,"maxLevel":99,"name":"Behind the convenience store","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0,0],"faceIndex":0,"faceName":"","id":17,"initialLevel":1,"maxLevel":99,"name":"Thicket","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":18,"initialLevel":1,"maxLevel":99,"name":"-----------------","nickname":"","note":"","profile":"","traits":[]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":4,"equips":[0,0,0,0],"faceIndex":0,"faceName":"","id":19,"initialLevel":1,"maxLevel":99,"name":"Fidget Spinner","nickname":"","note":"<equip slot: 3>\n<equip slot: 4>","profile":"","traits":[{"code":41,"dataId":6,"value":1},{"code":41,"dataId":7,"value":1}]},
+{"battlerName":"","characterIndex":0,"characterName":"","classId":1,"equips":[0],"faceIndex":0,"faceName":"","id":20,"initialLevel":1,"maxLevel":99,"name":"-----------------","nickname":"","note":"","profile":"","traits":[]}
+]

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="quit_message">
+        <item>Visit luccisan.com</item>
+        <item>to download many other mods</item>
+    </string-array>
+</resources>

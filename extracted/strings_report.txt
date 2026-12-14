@@ -1,0 +1,936 @@
+INVENTORY TOTAL FILES: 6901
+
+TOP-LEVEL COUNTS:
+  AndroidManifest.xml: 1
+  apktool.yml: 1
+  assets: 4998
+  original: 31
+  res: 521
+  smali: 1349
+
+ANDROID STRINGS: 2516
+ANDROID ARRAYS: 1
+ANDROID PLURALS: 0
+
+STRING FILES:
+  res/values-af/strings.xml (29 entries)
+  res/values-am/strings.xml (29 entries)
+  res/values-ar/strings.xml (29 entries)
+  res/values-as/strings.xml (29 entries)
+  res/values-az/strings.xml (29 entries)
+  res/values-b+sr+Latn/strings.xml (29 entries)
+  res/values-be/strings.xml (29 entries)
+  res/values-bg/strings.xml (29 entries)
+  res/values-bn/strings.xml (29 entries)
+  res/values-bs/strings.xml (29 entries)
+  res/values-ca/strings.xml (29 entries)
+  res/values-cs/strings.xml (29 entries)
+  res/values-da/strings.xml (29 entries)
+  res/values-de/strings.xml (29 entries)
+  res/values-el/strings.xml (29 entries)
+  res/values-en-rAU/strings.xml (29 entries)
+  res/values-en-rCA/strings.xml (29 entries)
+  res/values-en-rGB/strings.xml (29 entries)
+  res/values-en-rIN/strings.xml (29 entries)
+  res/values-en-rXC/strings.xml (29 entries)
+  res/values-es-rUS/strings.xml (29 entries)
+  res/values-es/strings.xml (29 entries)
+  res/values-et/strings.xml (29 entries)
+  res/values-eu/strings.xml (29 entries)
+  res/values-fa/strings.xml (29 entries)
+  res/values-fi/strings.xml (29 entries)
+  res/values-fr-rCA/strings.xml (29 entries)
+  res/values-fr/strings.xml (29 entries)
+  res/values-gl/strings.xml (29 entries)
+  res/values-gu/strings.xml (29 entries)
+  res/values-hi/strings.xml (29 entries)
+  res/values-hr/strings.xml (29 entries)
+  res/values-hu/strings.xml (29 entries)
+  res/values-hy/strings.xml (29 entries)
+  res/values-in/strings.xml (29 entries)
+  res/values-is/strings.xml (29 entries)
+  res/values-it/strings.xml (29 entries)
+  res/values-iw/strings.xml (29 entries)
+  res/values-ja/strings.xml (29 entries)
+  res/values-ka/strings.xml (29 entries)
+  res/values-kk/strings.xml (29 entries)
+  res/values-km/strings.xml (29 entries)
+  res/values-kn/strings.xml (29 entries)
+  res/values-ko/strings.xml (29 entries)
+  res/values-ky/strings.xml (29 entries)
+  res/values-lo/strings.xml (29 entries)
+  res/values-lt/strings.xml (29 entries)
+  res/values-lv/strings.xml (29 entries)
+  res/values-mk/strings.xml (29 entries)
+  res/values-ml/strings.xml (29 entries)
+  res/values-mn/strings.xml (29 entries)
+  res/values-mr/strings.xml (29 entries)
+  res/values-ms/strings.xml (29 entries)
+  res/values-my/strings.xml (29 entries)
+  res/values-nb/strings.xml (29 entries)
+  res/values-ne/strings.xml (29 entries)
+  res/values-nl/strings.xml (29 entries)
+  res/values-or/strings.xml (29 entries)
+  res/values-pa/strings.xml (29 entries)
+  res/values-pl/strings.xml (29 entries)
+  res/values-pt-rBR/strings.xml (29 entries)
+  res/values-pt-rPT/strings.xml (29 entries)
+  res/values-pt/strings.xml (29 entries)
+  res/values-ro/strings.xml (29 entries)
+  res/values-ru/strings.xml (29 entries)
+  res/values-si/strings.xml (29 entries)
+  res/values-sk/strings.xml (29 entries)
+  res/values-sl/strings.xml (29 entries)
+  res/values-sq/strings.xml (29 entries)
+  res/values-sr/strings.xml (29 entries)
+  res/values-sv/strings.xml (29 entries)
+  res/values-sw/strings.xml (29 entries)
+  res/values-ta/strings.xml (29 entries)
+  res/values-te/strings.xml (29 entries)
+  res/values-th/strings.xml (29 entries)
+  res/values-tl/strings.xml (29 entries)
+  res/values-tr/strings.xml (29 entries)
+  res/values-uk/strings.xml (29 entries)
+  res/values-ur/strings.xml (29 entries)
+  res/values-uz/strings.xml (29 entries)
+  res/values-vi/strings.xml (29 entries)
+  res/values-zh-rCN/strings.xml (29 entries)
+  res/values-zh-rHK/strings.xml (29 entries)
+  res/values-zh-rTW/strings.xml (29 entries)
+  res/values-zu/strings.xml (29 entries)
+  res/values/arrays.xml (1 entries)
+  res/values/strings.xml (51 entries)
+
+TRANSLATABLE STRINGS: 2516
+NON-TRANSLATABLE STRINGS: 0
+
+SAMPLE STRINGS (first 120):
+  [res/values/strings.xml] abc_action_bar_home_description = Navigate home
+  [res/values/strings.xml] abc_action_bar_up_description = Navigate up
+  [res/values/strings.xml] abc_action_menu_overflow_description = More options
+  [res/values/strings.xml] abc_action_mode_done = Done
+  [res/values/strings.xml] abc_activity_chooser_view_see_all = See all
+  [res/values/strings.xml] abc_activitychooserview_choose_application = Choose an app
+  [res/values/strings.xml] abc_capital_off = OFF
+  [res/values/strings.xml] abc_capital_on = ON
+  [res/values/strings.xml] abc_font_family_body_1_material = sans-serif
+  [res/values/strings.xml] abc_font_family_body_2_material = sans-serif-medium
+  [res/values/strings.xml] abc_font_family_button_material = sans-serif-medium
+  [res/values/strings.xml] abc_font_family_caption_material = sans-serif
+  [res/values/strings.xml] abc_font_family_display_1_material = sans-serif
+  [res/values/strings.xml] abc_font_family_display_2_material = sans-serif
+  [res/values/strings.xml] abc_font_family_display_3_material = sans-serif
+  [res/values/strings.xml] abc_font_family_display_4_material = sans-serif-light
+  [res/values/strings.xml] abc_font_family_headline_material = sans-serif
+  [res/values/strings.xml] abc_font_family_menu_material = sans-serif
+  [res/values/strings.xml] abc_font_family_subhead_material = sans-serif
+  [res/values/strings.xml] abc_font_family_title_material = sans-serif-medium
+  [res/values/strings.xml] abc_menu_alt_shortcut_label = Alt+
+  [res/values/strings.xml] abc_menu_ctrl_shortcut_label = Ctrl+
+  [res/values/strings.xml] abc_menu_delete_shortcut_label = delete
+  [res/values/strings.xml] abc_menu_enter_shortcut_label = enter
+  [res/values/strings.xml] abc_menu_function_shortcut_label = Function+
+  [res/values/strings.xml] abc_menu_meta_shortcut_label = Meta+
+  [res/values/strings.xml] abc_menu_shift_shortcut_label = Shift+
+  [res/values/strings.xml] abc_menu_space_shortcut_label = space
+  [res/values/strings.xml] abc_menu_sym_shortcut_label = Sym+
+  [res/values/strings.xml] abc_prepend_shortcut_label = Menu+
+  [res/values/strings.xml] abc_search_hint = Search…
+  [res/values/strings.xml] abc_searchview_description_clear = Clear query
+  [res/values/strings.xml] abc_searchview_description_query = Search query
+  [res/values/strings.xml] abc_searchview_description_search = Search
+  [res/values/strings.xml] abc_searchview_description_submit = Submit query
+  [res/values/strings.xml] abc_searchview_description_voice = Voice search
+  [res/values/strings.xml] abc_shareactionprovider_share_with = Share with
+  [res/values/strings.xml] abc_shareactionprovider_share_with_application = Share with %s
+  [res/values/strings.xml] abc_toolbar_collapse_description = Collapse
+  [res/values/strings.xml] app_host = luccisan.com
+  [res/values/strings.xml] app_name = Succumate 1.04.06 ENG
+  [res/values/strings.xml] app_scheme = https
+  [res/values/strings.xml] mv_project_index = //android_asset/www/index.html
+  [res/values/strings.xml] query_canvas = canvas
+  [res/values/strings.xml] query_noaudio = noaudio
+  [res/values/strings.xml] query_showfps = showfps
+  [res/values/strings.xml] query_webgl = webgl
+  [res/values/strings.xml] search_menu_title = Search
+  [res/values/strings.xml] status_bar_notification_info_overflow = 999+
+  [res/values/strings.xml] webview_default_page = PCFET0NUWVBFIGh0bWw+CjxodG1sPgo8aGVhZD4KPG1ldGEgY2hhcnNldD1VVEYtOD4KPHN0eWxlPmJvZHl7YmFja2dy b3VuZC1jb2xvcjpibGFja30jY29weXJpZ2h0e3Bvc2l0aW9uOmZpeGVkO2JvdHRvbTo
+  [res/values/strings.xml] webview_detection_source = dmFyIHdlYmdsPWZ1bmN0aW9uKCl7dHJ5e3ZhciBlPWRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImNhbnZhcyIpO3JldHVy biEoIWUuZ2V0Q29udGV4dCgid2ViZ2wiKSYmIWUuZ2V0Q29udGV4dCgiZXhwZXJpbWV
+  [res/values-af/strings.xml] abc_action_bar_home_description = Navigeer tuis
+  [res/values-af/strings.xml] abc_action_bar_up_description = Navigeer op
+  [res/values-af/strings.xml] abc_action_menu_overflow_description = Nog opsies
+  [res/values-af/strings.xml] abc_action_mode_done = Klaar
+  [res/values-af/strings.xml] abc_activity_chooser_view_see_all = Sien alles
+  [res/values-af/strings.xml] abc_activitychooserview_choose_application = "Kies 'n program"
+  [res/values-af/strings.xml] abc_capital_off = AF
+  [res/values-af/strings.xml] abc_capital_on = AAN
+  [res/values-af/strings.xml] abc_menu_alt_shortcut_label = Alt+
+  [res/values-af/strings.xml] abc_menu_ctrl_shortcut_label = Ctrl+
+  [res/values-af/strings.xml] abc_menu_delete_shortcut_label = delete
+  [res/values-af/strings.xml] abc_menu_enter_shortcut_label = enter
+  [res/values-af/strings.xml] abc_menu_function_shortcut_label = Funksie+
+  [res/values-af/strings.xml] abc_menu_meta_shortcut_label = Meta+
+  [res/values-af/strings.xml] abc_menu_shift_shortcut_label = Shift+
+  [res/values-af/strings.xml] abc_menu_space_shortcut_label = spasiebalk
+  [res/values-af/strings.xml] abc_menu_sym_shortcut_label = Simbool+
+  [res/values-af/strings.xml] abc_prepend_shortcut_label = Kieslys+
+  [res/values-af/strings.xml] abc_search_hint = Soek …
+  [res/values-af/strings.xml] abc_searchview_description_clear = Vee navraag uit
+  [res/values-af/strings.xml] abc_searchview_description_query = Soeknavraag
+  [res/values-af/strings.xml] abc_searchview_description_search = Soek
+  [res/values-af/strings.xml] abc_searchview_description_submit = Dien navraag in
+  [res/values-af/strings.xml] abc_searchview_description_voice = Stemsoektog
+  [res/values-af/strings.xml] abc_shareactionprovider_share_with = Deel met
+  [res/values-af/strings.xml] abc_shareactionprovider_share_with_application = Deel met %s
+  [res/values-af/strings.xml] abc_toolbar_collapse_description = Vou in
+  [res/values-af/strings.xml] search_menu_title = Soek
+  [res/values-af/strings.xml] status_bar_notification_info_overflow = 999+
+  [res/values-am/strings.xml] abc_action_bar_home_description = ወደ መነሻ ይዳስሱ
+  [res/values-am/strings.xml] abc_action_bar_up_description = ወደ ላይ ይዳስሱ
+  [res/values-am/strings.xml] abc_action_menu_overflow_description = ተጨማሪ አማራጮች
+  [res/values-am/strings.xml] abc_action_mode_done = ተከናውኗል
+  [res/values-am/strings.xml] abc_activity_chooser_view_see_all = ሁሉንም ይመልከቱ
+  [res/values-am/strings.xml] abc_activitychooserview_choose_application = መተግበሪያ ይምረጡ
+  [res/values-am/strings.xml] abc_capital_off = ጠፍቷል
+  [res/values-am/strings.xml] abc_capital_on = በርቷል
+  [res/values-am/strings.xml] abc_menu_alt_shortcut_label = Alt+
+  [res/values-am/strings.xml] abc_menu_ctrl_shortcut_label = Ctrl+
+  [res/values-am/strings.xml] abc_menu_delete_shortcut_label = ሰርዝ
+  [res/values-am/strings.xml] abc_menu_enter_shortcut_label = enter
+  [res/values-am/strings.xml] abc_menu_function_shortcut_label = Function+
+  [res/values-am/strings.xml] abc_menu_meta_shortcut_label = Meta+
+  [res/values-am/strings.xml] abc_menu_shift_shortcut_label = Shift+
+  [res/values-am/strings.xml] abc_menu_space_shortcut_label = space
+  [res/values-am/strings.xml] abc_menu_sym_shortcut_label = Sym+
+  [res/values-am/strings.xml] abc_prepend_shortcut_label = ምናሌ+
+  [res/values-am/strings.xml] abc_search_hint = ፈልግ…
+  [res/values-am/strings.xml] abc_searchview_description_clear = መጠይቅ አጽዳ
+  [res/values-am/strings.xml] abc_searchview_description_query = የፍለጋ ጥያቄ
+  [res/values-am/strings.xml] abc_searchview_description_search = ፍለጋ
+  [res/values-am/strings.xml] abc_searchview_description_submit = መጠይቅ ያስረክቡ
+  [res/values-am/strings.xml] abc_searchview_description_voice = የድምፅ ፍለጋ
+  [res/values-am/strings.xml] abc_shareactionprovider_share_with = ከሚከተለው ጋር ያጋሩ
+  [res/values-am/strings.xml] abc_shareactionprovider_share_with_application = ከ%s ጋር አጋራ
+  [res/values-am/strings.xml] abc_toolbar_collapse_description = ሰብስብ
+  [res/values-am/strings.xml] search_menu_title = ፈልግ
+  [res/values-am/strings.xml] status_bar_notification_info_overflow = 999+
+  [res/values-ar/strings.xml] abc_action_bar_home_description = التنقل إلى الشاشة الرئيسية
+  [res/values-ar/strings.xml] abc_action_bar_up_description = التنقل إلى أعلى
+  [res/values-ar/strings.xml] abc_action_menu_overflow_description = خيارات إضافية
+  [res/values-ar/strings.xml] abc_action_mode_done = تم
+  [res/values-ar/strings.xml] abc_activity_chooser_view_see_all = عرض الكل
+  [res/values-ar/strings.xml] abc_activitychooserview_choose_application = اختيار تطبيق
+  [res/values-ar/strings.xml] abc_capital_off = إيقاف
+  [res/values-ar/strings.xml] abc_capital_on = تشغيل
+  [res/values-ar/strings.xml] abc_menu_alt_shortcut_label = Alt+
+  [res/values-ar/strings.xml] abc_menu_ctrl_shortcut_label = Ctrl+
+  [res/values-ar/strings.xml] abc_menu_delete_shortcut_label = delete
+
+ASSET TEXT FILES: 353
+ASSET BINARY FILES: 0
+ASSET OTHER SKIPPED: 0
+
+ASSET TEXT FILES LIST (first 300):
+  assets/www/Game.rpgproject  (11 bytes, 1 lines)
+  assets/www/css/111_InputForm.css  (2108 bytes, 59 lines)
+  assets/www/data/Actors.json  (4656 bytes, 23 lines)
+  assets/www/data/Animations.json  (382479 bytes, 123 lines)
+  assets/www/data/Armors.json  (8476 bytes, 43 lines)
+  assets/www/data/Classes.json  (16550 bytes, 8 lines)
+  assets/www/data/CommonEvents.json  (1212547 bytes, 343 lines)
+  assets/www/data/ContainerProperties.json  (9479 bytes, 1 lines)
+  assets/www/data/Enemies.json  (1858 bytes, 7 lines)
+  assets/www/data/Items.json  (36114 bytes, 103 lines)
+  assets/www/data/Map001.json  (37714 bytes, 1 lines)
+  assets/www/data/Map002.json  (20316 bytes, 1 lines)
+  assets/www/data/Map003.json  (30191 bytes, 1 lines)
+  assets/www/data/Map004.json  (218487 bytes, 1 lines)
+  assets/www/data/Map005.json  (6790 bytes, 1 lines)
+  assets/www/data/Map006.json  (30762 bytes, 1 lines)
+  assets/www/data/Map007.json  (7393 bytes, 1 lines)
+  assets/www/data/Map008.json  (1040061 bytes, 129 lines)
+  assets/www/data/Map009.json  (14063 bytes, 1 lines)
+  assets/www/data/Map010.json  (39361 bytes, 1 lines)
+  assets/www/data/Map011.json  (21488 bytes, 1 lines)
+  assets/www/data/Map012.json  (39336 bytes, 1 lines)
+  assets/www/data/Map013.json  (6417 bytes, 1 lines)
+  assets/www/data/Map014.json  (39164 bytes, 1 lines)
+  assets/www/data/Map015.json  (12476 bytes, 1 lines)
+  assets/www/data/Map016.json  (23214 bytes, 1 lines)
+  assets/www/data/Map017.json  (3137 bytes, 1 lines)
+  assets/www/data/Map018.json  (3137 bytes, 1 lines)
+  assets/www/data/Map019.json  (34963 bytes, 1 lines)
+  assets/www/data/Map020.json  (22126 bytes, 1 lines)
+  assets/www/data/Map021.json  (28324 bytes, 1 lines)
+  assets/www/data/Map022.json  (31988 bytes, 1 lines)
+  assets/www/data/Map023.json  (34995 bytes, 1 lines)
+  assets/www/data/Map024.json  (33125 bytes, 1 lines)
+  assets/www/data/Map025.json  (8264 bytes, 1 lines)
+  assets/www/data/Map026.json  (37612 bytes, 1 lines)
+  assets/www/data/Map027.json  (7919 bytes, 1 lines)
+  assets/www/data/Map028.json  (30822 bytes, 1 lines)
+  assets/www/data/Map029.json  (10562 bytes, 1 lines)
+  assets/www/data/Map030.json  (15825 bytes, 1 lines)
+  assets/www/data/Map031.json  (7693 bytes, 1 lines)
+  assets/www/data/Map032.json  (3137 bytes, 1 lines)
+  assets/www/data/Map033.json  (32891 bytes, 1 lines)
+  assets/www/data/Map034.json  (25160 bytes, 1 lines)
+  assets/www/data/Map035.json  (31538 bytes, 1 lines)
+  assets/www/data/Map036.json  (10831 bytes, 1 lines)
+  assets/www/data/Map037.json  (11505 bytes, 1 lines)
+  assets/www/data/Map038.json  (136229 bytes, 1 lines)
+  assets/www/data/Map039.json  (30417 bytes, 1 lines)
+  assets/www/data/Map040.json  (11714 bytes, 1 lines)
+  assets/www/data/Map041.json  (29800 bytes, 1 lines)
+  assets/www/data/Map042.json  (9801 bytes, 1 lines)
+  assets/www/data/Map043.json  (33916 bytes, 1 lines)
+  assets/www/data/Map044.json  (23121 bytes, 1 lines)
+  assets/www/data/Map045.json  (40663 bytes, 1 lines)
+  assets/www/data/Map046.json  (135987 bytes, 1 lines)
+  assets/www/data/Map047.json  (24530 bytes, 1 lines)
+  assets/www/data/Map048.json  (80556 bytes, 1 lines)
+  assets/www/data/Map049.json  (20265 bytes, 1 lines)
+  assets/www/data/Map050.json  (28003 bytes, 1 lines)
+  assets/www/data/Map051.json  (81347 bytes, 1 lines)
+  assets/www/data/Map052.json  (17069 bytes, 1 lines)
+  assets/www/data/Map053.json  (4173 bytes, 1 lines)
+  assets/www/data/Map054.json  (50941 bytes, 1 lines)
+  assets/www/data/Map055.json  (4260 bytes, 1 lines)
+  assets/www/data/Map056.json  (47454 bytes, 1 lines)
+  assets/www/data/Map057.json  (13693 bytes, 1 lines)
+  assets/www/data/Map058.json  (8642 bytes, 1 lines)
+  assets/www/data/Map059.json  (52971 bytes, 1 lines)
+  assets/www/data/Map060.json  (20159 bytes, 1 lines)
+  assets/www/data/Map061.json  (31870 bytes, 1 lines)
+  assets/www/data/Map062.json  (30037 bytes, 1 lines)
+  assets/www/data/Map063.json  (22923 bytes, 1 lines)
+  assets/www/data/Map064.json  (28636 bytes, 1 lines)
+  assets/www/data/Map065.json  (17428 bytes, 1 lines)
+  assets/www/data/Map066.json  (47657 bytes, 1 lines)
+  assets/www/data/Map067.json  (139940 bytes, 1 lines)
+  assets/www/data/Map068.json  (45404 bytes, 1 lines)
+  assets/www/data/Map069.json  (54544 bytes, 1 lines)
+  assets/www/data/Map070.json  (45270 bytes, 1 lines)
+  assets/www/data/Map071.json  (80716 bytes, 1 lines)
+  assets/www/data/Map072.json  (41531 bytes, 1 lines)
+  assets/www/data/Map073.json  (54017 bytes, 1 lines)
+  assets/www/data/Map074.json  (45726 bytes, 1 lines)
+  assets/www/data/Map075.json  (72533 bytes, 1 lines)
+  assets/www/data/Map076.json  (3134 bytes, 1 lines)
+  assets/www/data/Map077.json  (84322 bytes, 1 lines)
+  assets/www/data/Map078.json  (62747 bytes, 1 lines)
+  assets/www/data/Map079.json  (57332 bytes, 1 lines)
+  assets/www/data/Map080.json  (45693 bytes, 1 lines)
+  assets/www/data/Map081.json  (79074 bytes, 1 lines)
+  assets/www/data/Map082.json  (51173 bytes, 1 lines)
+  assets/www/data/Map083.json  (77297 bytes, 1 lines)
+  assets/www/data/Map084.json  (105351 bytes, 1 lines)
+  assets/www/data/Map085.json  (3134 bytes, 1 lines)
+  assets/www/data/Map086.json  (65149 bytes, 1 lines)
+  assets/www/data/Map087.json  (149530 bytes, 1 lines)
+  assets/www/data/Map088.json  (149941 bytes, 1 lines)
+  assets/www/data/Map089.json  (149101 bytes, 1 lines)
+  assets/www/data/Map090.json  (156995 bytes, 1 lines)
+  assets/www/data/Map091.json  (150825 bytes, 1 lines)
+  assets/www/data/Map092.json  (56273 bytes, 1 lines)
+  assets/www/data/Map093.json  (65733 bytes, 1 lines)
+  assets/www/data/Map094.json  (83007 bytes, 1 lines)
+  assets/www/data/Map095.json  (55442 bytes, 1 lines)
+  assets/www/data/Map096.json  (49475 bytes, 1 lines)
+  assets/www/data/Map097.json  (89777 bytes, 1 lines)
+  assets/www/data/Map098.json  (54121 bytes, 1 lines)
+  assets/www/data/Map099.json  (56428 bytes, 1 lines)
+  assets/www/data/Map100.json  (70880 bytes, 1 lines)
+  assets/www/data/Map101.json  (49475 bytes, 1 lines)
+  assets/www/data/Map102.json  (71372 bytes, 1 lines)
+  assets/www/data/Map103.json  (39996 bytes, 1 lines)
+  assets/www/data/Map104.json  (59990 bytes, 1 lines)
+  assets/www/data/Map105.json  (50513 bytes, 1 lines)
+  assets/www/data/Map106.json  (80398 bytes, 1 lines)
+  assets/www/data/Map107.json  (3134 bytes, 1 lines)
+  assets/www/data/Map108.json  (10440 bytes, 1 lines)
+  assets/www/data/Map109.json  (10449 bytes, 1 lines)
+  assets/www/data/Map110.json  (10436 bytes, 1 lines)
+  assets/www/data/Map111.json  (10358 bytes, 1 lines)
+  assets/www/data/Map112.json  (10367 bytes, 1 lines)
+  assets/www/data/Map113.json  (7903 bytes, 1 lines)
+  assets/www/data/Map114.json  (16680 bytes, 1 lines)
+  assets/www/data/Map115.json  (26146 bytes, 1 lines)
+  assets/www/data/Map116.json  (25603 bytes, 1 lines)
+  assets/www/data/Map117.json  (28879 bytes, 1 lines)
+  assets/www/data/Map118.json  (24695 bytes, 1 lines)
+  assets/www/data/Map119.json  (26433 bytes, 1 lines)
+  assets/www/data/MapInfos.json  (8068 bytes, 67 lines)
+  assets/www/data/Skills.json  (17166 bytes, 43 lines)
+  assets/www/data/States.json  (1279 bytes, 6 lines)
+  assets/www/data/System.json  (20726 bytes, 1 lines)
+  assets/www/data/Tilesets.json  (277227 bytes, 13 lines)
+  assets/www/data/Troops.json  (1487 bytes, 7 lines)
+  assets/www/data/Weapons.json  (11887 bytes, 53 lines)
+  assets/www/fonts/gamefont.css  (242 bytes, 11 lines)
+  assets/www/img/tilesets/Dungeon_A1.txt  (570 bytes, 17 lines)
+  assets/www/img/tilesets/Dungeon_A2.txt  (1215 bytes, 33 lines)
+  assets/www/img/tilesets/Dungeon_A4.txt  (1797 bytes, 49 lines)
+  assets/www/img/tilesets/Dungeon_A5.txt  (5981 bytes, 129 lines)
+  assets/www/img/tilesets/Dungeon_B.txt  (8602 bytes, 257 lines)
+  assets/www/img/tilesets/Dungeon_C.txt  (9104 bytes, 257 lines)
+  assets/www/img/tilesets/Inside_A1.txt  (563 bytes, 17 lines)
+  assets/www/img/tilesets/Inside_A2.txt  (827 bytes, 33 lines)
+  assets/www/img/tilesets/Inside_A4.txt  (1853 bytes, 49 lines)
+  assets/www/img/tilesets/Inside_A5.txt  (5818 bytes, 130 lines)
+  assets/www/img/tilesets/Inside_B.txt  (7259 bytes, 257 lines)
+  assets/www/img/tilesets/Inside_C.txt  (8885 bytes, 257 lines)
+  assets/www/img/tilesets/Outside_A1.txt  (503 bytes, 17 lines)
+  assets/www/img/tilesets/Outside_A2.txt  (809 bytes, 33 lines)
+  assets/www/img/tilesets/Outside_A3.txt  (1330 bytes, 33 lines)
+  assets/www/img/tilesets/Outside_A4.txt  (1720 bytes, 49 lines)
+  assets/www/img/tilesets/Outside_A5.txt  (4612 bytes, 129 lines)
+  assets/www/img/tilesets/Outside_B.txt  (7373 bytes, 257 lines)
+  assets/www/img/tilesets/Outside_C.txt  (10406 bytes, 257 lines)
+  assets/www/img/tilesets/SF_Inside_A4.txt  (2048 bytes, 49 lines)
+  assets/www/img/tilesets/SF_Inside_B.txt  (9526 bytes, 257 lines)
+  assets/www/img/tilesets/SF_Inside_C.txt  (6872 bytes, 257 lines)
+  assets/www/img/tilesets/SF_Outside_A3.txt  (1444 bytes, 33 lines)
+  assets/www/img/tilesets/SF_Outside_A4.txt  (2026 bytes, 49 lines)
+  assets/www/img/tilesets/SF_Outside_A5.txt  (5720 bytes, 129 lines)
+  assets/www/img/tilesets/SF_Outside_B.txt  (8267 bytes, 257 lines)
+  assets/www/img/tilesets/SF_Outside_C.txt  (6658 bytes, 257 lines)
+  assets/www/img/tilesets/World_A1.txt  (342 bytes, 17 lines)
+  assets/www/img/tilesets/World_A2.txt  (859 bytes, 33 lines)
+  assets/www/img/tilesets/World_B.txt  (7308 bytes, 257 lines)
+  assets/www/img/tilesets/World_C.txt  (5893 bytes, 257 lines)
+  assets/www/index.html  (1660 bytes, 30 lines)
+  assets/www/js/libs/fpsmeter.js  (7571 bytes, 16 lines)
+  assets/www/js/libs/iphone-inline-video.browser.js  (3666 bytes, 3 lines)
+  assets/www/js/libs/lz-string.js  (6702 bytes, 2 lines)
+  assets/www/js/libs/pixi-picture.js  (19929 bytes, 404 lines)
+  assets/www/js/libs/pixi-tilemap.js  (39367 bytes, 974 lines)
+  assets/www/js/libs/pixi.js  (403058 bytes, 10 lines)
+  assets/www/js/libs/pixi.js.map  (2057611 bytes, 1 lines)
+  assets/www/js/main.js  (270 bytes, 10 lines)
+  assets/www/js/plugins/111_InputForm.js  (30992 bytes, 751 lines)
+  assets/www/js/plugins/ALOE_VirtualButtons.js  (57558 bytes, 1782 lines)
+  assets/www/js/plugins/AdjustPictureGraphical.js  (15227 bytes, 363 lines)
+  assets/www/js/plugins/AllAllAll.js  (2998 bytes, 90 lines)
+  assets/www/js/plugins/AltMenuScreen.js  (3130 bytes, 93 lines)
+  assets/www/js/plugins/AltSaveScreen.js  (4512 bytes, 135 lines)
+  assets/www/js/plugins/AnimationMapName.js  (5110 bytes, 171 lines)
+  assets/www/js/plugins/AnotherNewGame.js  (14871 bytes, 328 lines)
+  assets/www/js/plugins/AudioSource.js  (14028 bytes, 331 lines)
+  assets/www/js/plugins/BB_WindowSelector3.js  (9975 bytes, 235 lines)
+  assets/www/js/plugins/BG_not_blur.js  (13205 bytes, 297 lines)
+  assets/www/js/plugins/BMSP.js  (2905 bytes, 110 lines)
+  assets/www/js/plugins/BMSP_MapFog.js  (10244 bytes, 284 lines)
+  assets/www/js/plugins/BackUpDatabase.js  (9021 bytes, 231 lines)
+  assets/www/js/plugins/CAO-ShopAddItem.js  (2900 bytes, 87 lines)
+  assets/www/js/plugins/CRTA_TimerManager.js  (4897 bytes, 152 lines)
+  assets/www/js/plugins/ChangeTileSize.js  (3652 bytes, 98 lines)
+  assets/www/js/plugins/CharacterPopupDamage.js  (29725 bytes, 715 lines)
+  assets/www/js/plugins/Cheat_Menu.css  (970 bytes, 59 lines)
+  assets/www/js/plugins/Cheat_Menu.js  (53259 bytes, 1784 lines)
+  assets/www/js/plugins/ChoiceWithCondition.js  (2327 bytes, 67 lines)
+  assets/www/js/plugins/Chronus.js  (67626 bytes, 1634 lines)
+  assets/www/js/plugins/CommonPopupCore.js  (29599 bytes, 718 lines)
+  assets/www/js/plugins/Community_Basic.js  (4241 bytes, 137 lines)
+  assets/www/js/plugins/CustomizeConfigDefault.js  (8414 bytes, 222 lines)
+  assets/www/js/plugins/CustomizeConfigItem.js  (36966 bytes, 1069 lines)
+  assets/www/js/plugins/CustomizeErrorScreen.js  (7917 bytes, 210 lines)
+  assets/www/js/plugins/CustomizeMaxSaveFile.js  (3960 bytes, 108 lines)
+  assets/www/js/plugins/DMY_SkipVideo.js  (5400 bytes, 141 lines)
+  assets/www/js/plugins/DP_MapZoom.js  (34165 bytes, 947 lines)
+  assets/www/js/plugins/DTextPicture.js  (32096 bytes, 699 lines)
+  assets/www/js/plugins/EISGridInventory.js  (45867 bytes, 1167 lines)
+  assets/www/js/plugins/EnemyBook.js  (11958 bytes, 348 lines)
+  assets/www/js/plugins/EventEffects.js  (19971 bytes, 539 lines)
+  assets/www/js/plugins/EventSelector.js  (7516 bytes, 217 lines)
+  assets/www/js/plugins/ExDamageFormula.js  (1821 bytes, 75 lines)
+  assets/www/js/plugins/ExitGame.js  (1595 bytes, 1 lines)
+  assets/www/js/plugins/FTKR_AddOriginalParameters.js  (44787 bytes, 1172 lines)
+  assets/www/js/plugins/FTKR_CustomSimpleActorStatus.js  (144432 bytes, 3795 lines)
+  assets/www/js/plugins/FTKR_ExMessageWindow2.js  (72794 bytes, 1878 lines)
+  assets/www/js/plugins/FTKR_InterlockMouseAndWindow.js  (8103 bytes, 209 lines)
+  assets/www/js/plugins/FTKR_ItemCategoryFixed.js  (6434 bytes, 172 lines)
+  assets/www/js/plugins/FTKR_OriginalSceneWindow.js  (96427 bytes, 2554 lines)
+  assets/www/js/plugins/FTKR_PopupSpriteMessage.js  (45005 bytes, 1075 lines)
+  assets/www/js/plugins/FTKR_SkillTreeSystem.js  (139024 bytes, 3573 lines)
+  assets/www/js/plugins/Final Overrides.js  (3734 bytes, 119 lines)
+  assets/www/js/plugins/FixImageLoading.js  (2916 bytes, 70 lines)
+  assets/www/js/plugins/FontCustom.js  (2849 bytes, 96 lines)
+  assets/www/js/plugins/FontLoad.js  (5301 bytes, 163 lines)
+  assets/www/js/plugins/FootstepSound.js  (15042 bytes, 347 lines)
+  assets/www/js/plugins/FpsSyncOption.js  (3932 bytes, 113 lines)
+  assets/www/js/plugins/GALV_LayerGraphics.js  (28097 bytes, 788 lines)
+  assets/www/js/plugins/GetInformation.js  (37228 bytes, 782 lines)
+  assets/www/js/plugins/GraphicalDesignMode.js  (78002 bytes, 1740 lines)
+  assets/www/js/plugins/GraphicsRenderFix.js  (448 bytes, 21 lines)
+  assets/www/js/plugins/HIME_EquipSlotsCore.js  (15638 bytes, 513 lines)
+  assets/www/js/plugins/HalfMove.js  (74741 bytes, 1709 lines)
+  assets/www/js/plugins/HzInputCommand.js  (16496 bytes, 456 lines)
+  assets/www/js/plugins/InfoWindow.js  (2169 bytes, 75 lines)
+  assets/www/js/plugins/Initial Overrides.js  (3325 bytes, 113 lines)
+  assets/www/js/plugins/Irina_PerformanceUpgrade.js  (10156 bytes, 151 lines)
+  assets/www/js/plugins/ItemBook.js  (12925 bytes, 383 lines)
+  assets/www/js/plugins/KGN_DelEquipCommand.js  (3191 bytes, 70 lines)
+  assets/www/js/plugins/KMS_AccelerateFileScene.js  (1519 bytes, 56 lines)
+  assets/www/js/plugins/KMS_SomStyleDamage.js  (2712 bytes, 96 lines)
+  assets/www/js/plugins/KODERA_optimization.js  (5344 bytes, 153 lines)
+  assets/www/js/plugins/MKR_EventGauge.js  (71691 bytes, 1872 lines)
+  assets/www/js/plugins/MKR_ItemSelectCategory.js  (8773 bytes, 234 lines)
+  assets/www/js/plugins/MKR_PlayerMoveForbid.js  (7435 bytes, 188 lines)
+  assets/www/js/plugins/MPI_PictureOnWindow.js  (3856 bytes, 87 lines)
+  assets/www/js/plugins/MPP_ChoiceEX.js  (24615 bytes, 723 lines)
+  assets/www/js/plugins/MPP_MessageEX.js  (69077 bytes, 2053 lines)
+  assets/www/js/plugins/MPP_MoveRouteEX.js  (6841 bytes, 172 lines)
+  assets/www/js/plugins/MPP_SimpleEquipWindows.js  (7253 bytes, 223 lines)
+  assets/www/js/plugins/MPP_SimpleTouch3.js  (36717 bytes, 1150 lines)
+  assets/www/js/plugins/MadeWithMv.js  (10927 bytes, 304 lines)
+  assets/www/js/plugins/MakeScreenCapture.js  (30291 bytes, 772 lines)
+  assets/www/js/plugins/Mano_Collsion.js  (2162 bytes, 72 lines)
+  assets/www/js/plugins/MapNameExtend.js  (17779 bytes, 453 lines)
+  assets/www/js/plugins/Message sound effects.js  (2942 bytes, 114 lines)
+  assets/www/js/plugins/MessageSpeedCustomize.js  (7003 bytes, 171 lines)
+  assets/www/js/plugins/MessageWindowHidden.js  (14947 bytes, 368 lines)
+  assets/www/js/plugins/MessageWindowPopup.js  (86180 bytes, 1935 lines)
+  assets/www/js/plugins/Moji_outline.js  (331 bytes, 9 lines)
+  assets/www/js/plugins/MousePointerExtend.js  (23285 bytes, 627 lines)
+  assets/www/js/plugins/MouseWheelExtend.js  (17910 bytes, 423 lines)
+  assets/www/js/plugins/Mousu_base.js  (335 bytes, 9 lines)
+  assets/www/js/plugins/MovieManager.js  (20407 bytes, 547 lines)
+  assets/www/js/plugins/MoviePicture.js  (38666 bytes, 995 lines)
+  assets/www/js/plugins/MultipleWindowSkinSystem.js  (53660 bytes, 1614 lines)
+  assets/www/js/plugins/NGT_CollisionManager.js  (74095 bytes, 1542 lines)
+  assets/www/js/plugins/NGT_Shooter.js  (83351 bytes, 2004 lines)
+  assets/www/js/plugins/NoneItemNumber2.js  (2319 bytes, 60 lines)
+  assets/www/js/plugins/Oggy_1_3_1_MemoryLeakPatch.js  (2525 bytes, 84 lines)
+  assets/www/js/plugins/OriginalTimer.js  (30132 bytes, 703 lines)
+  assets/www/js/plugins/PD_FootStepSound.js  (1776 bytes, 54 lines)
+  assets/www/js/plugins/PH_QuestBook.js  (38324 bytes, 1063 lines)
+  assets/www/js/plugins/PNDK_FloatingPointVariables.js  (1956 bytes, 65 lines)
+  assets/www/js/plugins/ParallaxLayerMap.js  (13678 bytes, 334 lines)
+  assets/www/js/plugins/Parallaxtiratira.js  (1138 bytes, 35 lines)
+  assets/www/js/plugins/PawnShop.js  (4342 bytes, 90 lines)
+  assets/www/js/plugins/Pickboard.js  (23463 bytes, 718 lines)
+  assets/www/js/plugins/PictureAnimation.js  (29409 bytes, 650 lines)
+  assets/www/js/plugins/PictureCallCommon.js  (52305 bytes, 1186 lines)
+  assets/www/js/plugins/PictureDrag.js  (31777 bytes, 680 lines)
+  assets/www/js/plugins/PictureVariableSetting.js  (26042 bytes, 579 lines)
+  assets/www/js/plugins/PopupMessage.js  (5063 bytes, 139 lines)
+  assets/www/js/plugins/ResidentWindow.js  (30216 bytes, 838 lines)
+  assets/www/js/plugins/SaveFileDrawFace.js  (6877 bytes, 163 lines)
+  assets/www/js/plugins/SaveFileLoadOnly.js  (6201 bytes, 144 lines)
+  assets/www/js/plugins/SceneGlossary.js  (95912 bytes, 2363 lines)
+  assets/www/js/plugins/SetActorHome.js  (4063 bytes, 84 lines)
+  assets/www/js/plugins/SimpleMenuLayout.js  (15910 bytes, 522 lines)
+  assets/www/js/plugins/SimpleMsgSideView.js  (2990 bytes, 92 lines)
+  assets/www/js/plugins/SimpleSingleActorMenu.js  (4669 bytes, 111 lines)
+  assets/www/js/plugins/Splash.js  (4605 bytes, 186 lines)
+  assets/www/js/plugins/StandPictureManager.js  (10386 bytes, 266 lines)
+  assets/www/js/plugins/StartUpFullScreen.js  (8333 bytes, 200 lines)
+  assets/www/js/plugins/StopSelfMovementWithPlayer.js  (3801 bytes, 105 lines)
+  assets/www/js/plugins/TDDP_BindPicturesToMap.js  (17930 bytes, 409 lines)
+  assets/www/js/plugins/TDDP_FluidTimestep.js  (3992 bytes, 117 lines)
+  assets/www/js/plugins/TMBossHpGauge.js  (12456 bytes, 370 lines)
+  assets/www/js/plugins/TMCardItem.js  (20182 bytes, 629 lines)
+
+FULL INVENTORY (first 400):
+        1436  AndroidManifest.xml
+        1861  apktool.yml
+      891223  assets/image.png
+          11  assets/www/Game.rpgproject
+      782104  assets/www/audio/bgm/Ariadne-Battle_loop.ogg
+      715653  assets/www/audio/bgm/Ariadne-Boss_loop.ogg
+     1368006  assets/www/audio/bgm/Ariadne-LastBoss_loop.ogg
+      852974  assets/www/audio/bgm/Battle-Furious-SYNTH_loop.ogg
+      601761  assets/www/audio/bgm/Battle-Glorious_loop.ogg
+      779365  assets/www/audio/bgm/Battle-With-Darklord-2013_loop.ogg
+      727231  assets/www/audio/bgm/Battle-madaminu_loop.ogg
+     1122326  assets/www/audio/bgm/Battle-resolution_loop.ogg
+      593228  assets/www/audio/bgm/Battle1.ogg
+      470511  assets/www/audio/bgm/Battle2.ogg
+      497144  assets/www/audio/bgm/Battle3.ogg
+     1101364  assets/www/audio/bgm/Bgm in H.ogg
+      578147  assets/www/audio/bgm/Castle1.ogg
+      596225  assets/www/audio/bgm/Castle2.ogg
+      311907  assets/www/audio/bgm/City.ogg
+       64983  assets/www/audio/bgm/Darkness.ogg
+       92282  assets/www/audio/bgm/Drips.ogg
+     1076461  assets/www/audio/bgm/Dungeon1.ogg
+      589160  assets/www/audio/bgm/Dungeon2.ogg
+      625911  assets/www/audio/bgm/Dungeon3.ogg
+      963510  assets/www/audio/bgm/Field-old_loop.ogg
+      639434  assets/www/audio/bgm/Field1.ogg
+      624667  assets/www/audio/bgm/Field2.ogg
+     1608560  assets/www/audio/bgm/Forgotten-Place_loop.ogg
+      815058  assets/www/audio/bgm/Frozen-Air_loop.ogg
+      620075  assets/www/audio/bgm/Horror-NeverLookBack_loop.ogg
+      625997  assets/www/audio/bgm/Horror-ansyou_loop.ogg
+      915686  assets/www/audio/bgm/Horror-ginen_loop.ogg
+      825772  assets/www/audio/bgm/Horror-hizumi_loop.ogg
+     2465007  assets/www/audio/bgm/Horror-juki_loop.ogg
+     1016977  assets/www/audio/bgm/Horror-kyoukou_loop.ogg
+      780823  assets/www/audio/bgm/Horror-naraku_loop.ogg
+      476049  assets/www/audio/bgm/Horror-syuuen_loop.ogg
+      978898  assets/www/audio/bgm/Illusion-Field_loop.ogg
+       37317  assets/www/audio/bgm/Insects and baglais.ogg
+     1079327  assets/www/audio/bgm/Lilac_loop.ogg
+      859603  assets/www/audio/bgm/MV_Add_M001_OP.ogg
+     1173153  assets/www/audio/bgm/MV_Add_M002_Field1.ogg
+      664015  assets/www/audio/bgm/MV_Add_M002_Field2.ogg
+      314675  assets/www/audio/bgm/MV_Add_M003_Battle.ogg
+      483393  assets/www/audio/bgm/MV_Add_M004_Village.ogg
+      671192  assets/www/audio/bgm/MV_Add_M005_Event_Scene.ogg
+      549572  assets/www/audio/bgm/MV_Add_M006_village_Night.ogg
+      486282  assets/www/audio/bgm/MV_Add_M007_fountain.ogg
+      573811  assets/www/audio/bgm/MV_Add_M008_Shrine.ogg
+      241294  assets/www/audio/bgm/Min Min.ogg
+     1192385  assets/www/audio/bgm/Mysty-Valley_loop.ogg
+      547782  assets/www/audio/bgm/Ni.ogg
+     1243586  assets/www/audio/bgm/Night.ogg
+     1093011  assets/www/audio/bgm/Ojyosama_loop.ogg
+       34831  assets/www/audio/bgm/Quake.ogg
+       49678  assets/www/audio/bgm/River.ogg
+       61213  assets/www/audio/bgm/Sea.ogg
+      552056  assets/www/audio/bgm/Ship1.ogg
+      756848  assets/www/audio/bgm/Ship2.ogg
+      536794  assets/www/audio/bgm/Ship3.ogg
+       18256  assets/www/audio/bgm/Storm1.ogg
+      466311  assets/www/audio/bgm/Storm2.ogg
+      745831  assets/www/audio/bgm/Take-a-Rest_loop.ogg
+      949504  assets/www/audio/bgm/The-ancient-cry_loop.ogg
+     1222312  assets/www/audio/bgm/The-sacred-place_loop.ogg
+     1178895  assets/www/audio/bgm/Theme1.ogg
+     1122502  assets/www/audio/bgm/Theme2.ogg
+      646904  assets/www/audio/bgm/Theme6.ogg
+     1031418  assets/www/audio/bgm/Tower-of-despair_loop.ogg
+      861583  assets/www/audio/bgm/Town1.ogg
+      678866  assets/www/audio/bgm/Town2.ogg
+     1001218  assets/www/audio/bgm/Undersea-palace_loop.ogg
+       33995  assets/www/audio/bgm/Wind.ogg
+      750327  assets/www/audio/bgm/agitating-point_loop.ogg
+     1382175  assets/www/audio/bgm/ashitaetudukusora.ogg
+      923257  assets/www/audio/bgm/autumn_insects1.ogg
+      444401  assets/www/audio/bgm/c21.ogg
+     1547794  assets/www/audio/bgm/capybaranoyume.ogg
+      867078  assets/www/audio/bgm/castle-the-order_loop.ogg
+      668375  assets/www/audio/bgm/church_loop.ogg
+      129767  assets/www/audio/bgm/desperate-situation_loop.ogg
+      633516  assets/www/audio/bgm/gag_loop.ogg
+      514578  assets/www/audio/bgm/game_maoudamashii_7_rock37.ogg
+      524716  assets/www/audio/bgm/game_maoudamashii_7_rock44.ogg
+      506394  assets/www/audio/bgm/game_maoudamashii_7_rock46.ogg
+      940138  assets/www/audio/bgm/hamabe de ragtime.ogg
+     1081132  assets/www/audio/bgm/harunoyokan.ogg
+      747718  assets/www/audio/bgm/hiyokonokakekko.ogg
+      627490  assets/www/audio/bgm/intrusion_loop.ogg
+     1309402  assets/www/audio/bgm/konekonoosanpo.ogg
+     1588855  assets/www/audio/bgm/kouchanojikan.ogg
+     1391979  assets/www/audio/bgm/lovelyflower.ogg
+      887396  assets/www/audio/bgm/m2.ogg
+     2419237  assets/www/audio/bgm/main-theme01.ogg
+     1723375  assets/www/audio/bgm/main-theme02.ogg
+     1757846  assets/www/audio/bgm/n113.ogg
+     1699524  assets/www/audio/bgm/n99.ogg
+     1194266  assets/www/audio/bgm/nagagutsudeodekake.ogg
+     1527661  assets/www/audio/bgm/natsuironocampus.ogg
+      777663  assets/www/audio/bgm/nichinichikorekoujitsu.ogg
+      907585  assets/www/audio/bgm/picopicomarch.ogg
+      929674  assets/www/audio/bgm/ra ra ra ragtime GB.ogg
+      924212  assets/www/audio/bgm/ra ra ra ragtime.ogg
+     1244758  assets/www/audio/bgm/rokuninnorappafuki.ogg
+     2039979  assets/www/audio/bgm/saikai637.ogg
+      797206  assets/www/audio/bgm/shopping-district_loop.ogg
+     1046094  assets/www/audio/bgm/sorrow_loop.ogg
+     1216181  assets/www/audio/bgm/starry-night_loop.ogg
+      179272  assets/www/audio/bgm/summer_hill1.ogg
+      559046  assets/www/audio/bgm/summer_hill2.ogg
+     1647447  assets/www/audio/bgm/sunadokeiseiun.ogg
+     1646289  assets/www/audio/bgm/superradio.ogg
+      983181  assets/www/audio/bgm/tea-time_loop.ogg
+     1058062  assets/www/audio/bgm/two-sides-of-the-truth_loop.ogg
+      911028  assets/www/audio/bgm/ultra-super-heros.ogg
+      803602  assets/www/audio/bgm/village_loop.ogg
+     1131170  assets/www/audio/bgm/waterblue.ogg
+      791181  assets/www/audio/bgm/wild-road_loop.ogg
+     1138509  assets/www/audio/bgm/winter-snow_loop.ogg
+      311907  assets/www/audio/bgs/City.ogg
+       64983  assets/www/audio/bgs/Darkness.ogg
+       92282  assets/www/audio/bgs/Drips.ogg
+       37317  assets/www/audio/bgs/Insects and baglais.ogg
+      241294  assets/www/audio/bgs/Min Min.ogg
+     1243586  assets/www/audio/bgs/Night.ogg
+       34831  assets/www/audio/bgs/Quake.ogg
+       49678  assets/www/audio/bgs/River.ogg
+       61213  assets/www/audio/bgs/Sea.ogg
+       18256  assets/www/audio/bgs/Storm1.ogg
+      466311  assets/www/audio/bgs/Storm2.ogg
+       33995  assets/www/audio/bgs/Wind.ogg
+      923257  assets/www/audio/bgs/autumn_insects1.ogg
+      289030  assets/www/audio/bgs/hubbub_at_a_cafe1.ogg
+      179272  assets/www/audio/bgs/summer_hill1.ogg
+      559046  assets/www/audio/bgs/summer_hill2.ogg
+       36437  assets/www/audio/me/Curse1.ogg
+       32709  assets/www/audio/me/Curse2.ogg
+       45265  assets/www/audio/me/Defeat1.ogg
+       63312  assets/www/audio/me/Defeat2.ogg
+       85239  assets/www/audio/me/Fanfare1.ogg
+      101864  assets/www/audio/me/Fanfare2.ogg
+      184675  assets/www/audio/me/Gameover1.ogg
+      180341  assets/www/audio/me/Gameover2.ogg
+       79774  assets/www/audio/me/Inn.ogg
+      124599  assets/www/audio/me/Lori Blow 1 intensely.ogg
+      124403  assets/www/audio/me/Lori Blow 2 intensely.ogg
+      126991  assets/www/audio/me/Lori Blow 3 intensely.ogg
+      121525  assets/www/audio/me/Lori Normally 1.ogg
+      119271  assets/www/audio/me/Lori Normally 2.ogg
+      119867  assets/www/audio/me/Lori Normally 3.ogg
+      125827  assets/www/audio/me/Lori_ Pant ing sparingly 2.ogg
+      125741  assets/www/audio/me/Lori_ Panting Normally 1.ogg
+      126897  assets/www/audio/me/Lori_ Panting Normally 2.ogg
+      134003  assets/www/audio/me/Lori_ Panting Normally 3.ogg
+      127354  assets/www/audio/me/Lori_ Panting Sparingly 3.ogg
+      120011  assets/www/audio/me/Lori_ Understated Blow 1.ogg
+      120808  assets/www/audio/me/Lori_ Understated Blow 2.ogg
+      115344  assets/www/audio/me/Lori_ Understated Blow 3.ogg
+      137624  assets/www/audio/me/Lori_Abuse System Asthma 1.ogg
+      140094  assets/www/audio/me/Lori_Abuse System Asthma 2.ogg
+      139416  assets/www/audio/me/Lori_Abuse System Asthma 3.ogg
+       39907  assets/www/audio/me/Lori_Cream Normal 1.ogg
+       38286  assets/www/audio/me/Lori_Cream Normal.ogg
+       42058  assets/www/audio/me/Lori_Cream- Intense.ogg
+       41952  assets/www/audio/me/Lori_Cream-Depth.ogg
+       14079  assets/www/audio/me/Lori_Cream_1.ogg
+      134531  assets/www/audio/me/Lori_Depth 1.ogg
+      137202  assets/www/audio/me/Lori_Depth 2.ogg
+      137979  assets/www/audio/me/Lori_Depth 3.ogg
+      136519  assets/www/audio/me/Lori_Fiercely Panting 1.ogg
+      140375  assets/www/audio/me/Lori_Fiercely Panting 2.ogg
+      137054  assets/www/audio/me/Lori_Fiercely Panting 3.ogg
+       48833  assets/www/audio/me/Lori_Top and Abuse System.ogg
+       49407  assets/www/audio/me/Lori_Top, Intense.ogg
+       65429  assets/www/audio/me/Musical1.ogg
+       86285  assets/www/audio/me/Musical2.ogg
+       57338  assets/www/audio/me/Musical3.ogg
+       44388  assets/www/audio/me/Mystery.ogg
+       63358  assets/www/audio/me/Organ.ogg
+       51991  assets/www/audio/me/Pinnacle1.ogg
+       11449  assets/www/audio/me/Pinnacle1_1.ogg
+       55478  assets/www/audio/me/Pinnacle2.ogg
+       13987  assets/www/audio/me/Pinnacle2_2.ogg
+       44954  assets/www/audio/me/Shock1.ogg
+       26399  assets/www/audio/me/Shock2.ogg
+       63849  assets/www/audio/me/Victory1.ogg
+       52750  assets/www/audio/me/Victory2.ogg
+      152523  assets/www/audio/me/ambulance-siren1.ogg
+      102520  assets/www/audio/me/dash-asphalt2.ogg
+       38896  assets/www/audio/me/elepijingle.ogg
+       42462  assets/www/audio/me/fallinlove.ogg
+       54191  assets/www/audio/me/flesh.ogg
+       55814  assets/www/audio/me/gnight3.ogg
+       46897  assets/www/audio/me/honobono.ogg
+       93695  assets/www/audio/me/inn-2.ogg
+       59593  assets/www/audio/me/inn2.ogg
+      128608  assets/www/audio/me/lori_ one panting sparingly.ogg
+       39311  assets/www/audio/me/marchen.ogg
+       71118  assets/www/audio/me/nakama.ogg
+       51005  assets/www/audio/me/nohohon.ogg
+       10699  assets/www/audio/me/rec_01.ogg
+       66739  assets/www/audio/me/st027.ogg
+       22572  assets/www/audio/me/sucess2.ogg
+       42351  assets/www/audio/se/, Depthing.ogg
+       63141  assets/www/audio/se/, Normal.ogg
+       50096  assets/www/audio/se/, fierce.ogg
+      201510  assets/www/audio/se/01 Gasping (small breath more).ogg
+      219219  assets/www/audio/se/02 Gasping (Small voice_2).ogg
+      233726  assets/www/audio/se/03 Gasping (Smaller).ogg
+      316302  assets/www/audio/se/04 Gasping (normal breath ing).ogg
+      214696  assets/www/audio/se/05 Gasping (larger).ogg
+       30887  assets/www/audio/se/06 Aigi (Ik_1).ogg
+       80770  assets/www/audio/se/07 Aigi (Ik_2).ogg
+      165070  assets/www/audio/se/08 Gasping (after after ihave).ogg
+      195085  assets/www/audio/se/09 Gasping (Tormented).ogg
+      233852  assets/www/audio/se/10 gasps (crying).ogg
+      226175  assets/www/audio/se/11. Gasping (natural with a laugh).ogg
+      225835  assets/www/audio/se/12.A.(laughs and goes mad).ogg
+      202053  assets/www/audio/se/13.Ai (rhythmically).ogg
+      177783  assets/www/audio/se/14 Gasping (rhythmically_2).ogg
+      224053  assets/www/audio/se/15 Gasping (Pattern 1).ogg
+      198197  assets/www/audio/se/16 Gasping (Pattern 2).ogg
+      226152  assets/www/audio/se/17 Gasping (Pattern 3).ogg
+      126489  assets/www/audio/se/18 Thyp.ogg
+      250901  assets/www/audio/se/19Th Blow (Strong).ogg
+       40326  assets/www/audio/se/2 coughing.ogg
+      110233  assets/www/audio/se/2 panting sparingly.ogg
+      121366  assets/www/audio/se/2.ogg
+      233558  assets/www/audio/se/20 (Smaller).ogg
+       92054  assets/www/audio/se/21 Fellow (short).ogg
+      235649  assets/www/audio/se/22 Fellow (Tsuyudaku).ogg
+      185540  assets/www/audio/se/23 Fellow (small without voice).ogg
+      159132  assets/www/audio/se/24 (no voice strengthening).ogg
+      188833  assets/www/audio/se/25 Fellow (Panting_1).ogg
+      207024  assets/www/audio/se/26 Fellow (Panting_2).ogg
+      197992  assets/www/audio/se/27 (Pattern 1).ogg
+      242652  assets/www/audio/se/28 (Pattern 2).ogg
+      239720  assets/www/audio/se/29 Fellow (Tormented).ogg
+      109233  assets/www/audio/se/3 panting sparingly.ogg
+       52993  assets/www/audio/se/3.ogg
+      221740  assets/www/audio/se/30 (as licking).ogg
+        5154  assets/www/audio/se/Absorb1.ogg
+        4998  assets/www/audio/se/Absorb2.ogg
+      138543  assets/www/audio/se/Abuse System Asthma 1.ogg
+      136752  assets/www/audio/se/Abuse System Asthma 2.ogg
+      133093  assets/www/audio/se/Abuse System Panting 3.ogg
+       19184  assets/www/audio/se/Applause1.ogg
+       14709  assets/www/audio/se/Applause2.ogg
+        2107  assets/www/audio/se/Attack1.ogg
+        2678  assets/www/audio/se/Attack2.ogg
+        2199  assets/www/audio/se/Attack3.ogg
+        7077  assets/www/audio/se/Battle1.ogg
+        5472  assets/www/audio/se/Battle2.ogg
+        6139  assets/www/audio/se/Battle3.ogg
+      222158  assets/www/audio/se/Bed sound.ogg
+       12170  assets/www/audio/se/Bell1.ogg
+        5874  assets/www/audio/se/Bell2.ogg
+        8840  assets/www/audio/se/Bell3.ogg
+        5214  assets/www/audio/se/Blind.ogg
+      118785  assets/www/audio/se/Blow 1 violently.ogg
+      114353  assets/www/audio/se/Blow 3 sparingly.ogg
+      119160  assets/www/audio/se/Blow 3 violently.ogg
+        1406  assets/www/audio/se/Blow1.ogg
+        1241  assets/www/audio/se/Blow2.ogg
+        1216  assets/www/audio/se/Blow3.ogg
+        2479  assets/www/audio/se/Book1.ogg
+        2824  assets/www/audio/se/Book2.ogg
+        4273  assets/www/audio/se/Break.ogg
+        1522  assets/www/audio/se/Buzzer1.ogg
+        2926  assets/www/audio/se/Buzzer2.ogg
+         935  assets/www/audio/se/Cancel1.ogg
+        1964  assets/www/audio/se/Cancel2.ogg
+        5037  assets/www/audio/se/Cat.ogg
+       20186  assets/www/audio/se/Chest1.ogg
+        3168  assets/www/audio/se/Chest2.ogg
+       19792  assets/www/audio/se/Chime Intercom 02.ogg
+        2876  assets/www/audio/se/Close1.ogg
+        2960  assets/www/audio/se/Close2.ogg
+        3262  assets/www/audio/se/Close3.ogg
+        1110  assets/www/audio/se/Coin.ogg
+       19028  assets/www/audio/se/Collapse1.ogg
+       16951  assets/www/audio/se/Collapse2.ogg
+       13744  assets/www/audio/se/Collapse3.ogg
+       31147  assets/www/audio/se/Collapse4.ogg
+       13060  assets/www/audio/se/Computer.ogg
+        9318  assets/www/audio/se/Cow.ogg
+        7138  assets/www/audio/se/Crash.ogg
+        2172  assets/www/audio/se/Crossbow.ogg
+        5988  assets/www/audio/se/Crow.ogg
+         303  assets/www/audio/se/Cursor1.ogg
+        9250  assets/www/audio/se/Cursor2.ogg
+        1776  assets/www/audio/se/Damage1.ogg
+        2513  assets/www/audio/se/Damage2.ogg
+        1825  assets/www/audio/se/Damage3.ogg
+        2428  assets/www/audio/se/Damage4.ogg
+        1842  assets/www/audio/se/Damage5.ogg
+        6985  assets/www/audio/se/Darkness1.ogg
+        6266  assets/www/audio/se/Darkness2.ogg
+        5557  assets/www/audio/se/Darkness3.ogg
+        3861  assets/www/audio/se/Darkness4.ogg
+        7684  assets/www/audio/se/Darkness5.ogg
+       22970  assets/www/audio/se/Decision1.ogg
+        1304  assets/www/audio/se/Decision2.ogg
+      121876  assets/www/audio/se/Depthing 1.ogg
+      124601  assets/www/audio/se/Depthing 2-2.ogg
+      127102  assets/www/audio/se/Depthing 2.ogg
+      138211  assets/www/audio/se/Depthing 3.ogg
+       16044  assets/www/audio/se/Devil1.ogg
+       15969  assets/www/audio/se/Devil2.ogg
+        8340  assets/www/audio/se/Disappointment.ogg
+        9006  assets/www/audio/se/Dive.ogg
+        1464  assets/www/audio/se/Dog.ogg
+        3182  assets/www/audio/se/Donkey 1.ogg
+        2811  assets/www/audio/se/Donkey 10.ogg
+        2698  assets/www/audio/se/Donkey 2.ogg
+        2749  assets/www/audio/se/Donkey 3.ogg
+        3152  assets/www/audio/se/Donkey 5.ogg
+        3042  assets/www/audio/se/Donkey 6.ogg
+        2865  assets/www/audio/se/Donkey 7.ogg
+        3074  assets/www/audio/se/Donkey 8.ogg
+        3049  assets/www/audio/se/Donkey 9.ogg
+        3671  assets/www/audio/se/Door1.ogg
+        8343  assets/www/audio/se/Door2.ogg
+        6670  assets/www/audio/se/Door3.ogg
+       23312  assets/www/audio/se/Door4.ogg
+        3831  assets/www/audio/se/Dove clock (12 times).ogg
+       22983  assets/www/audio/se/Dowa- 1.ogg
+       20317  assets/www/audio/se/Dowa-n-2.ogg
+       42945  assets/www/audio/se/Dowa-n-3.ogg
+       45881  assets/www/audio/se/Dowa-n4.ogg
+        6431  assets/www/audio/se/Down1.ogg
+        4376  assets/www/audio/se/Down2.ogg
+       63552  assets/www/audio/se/Drink 2.ogg
+       74112  assets/www/audio/se/Drink 3.ogg
+        3227  assets/www/audio/se/Earth1.ogg
+        4646  assets/www/audio/se/Earth2.ogg
+        1769  assets/www/audio/se/Earth3.ogg
+        5410  assets/www/audio/se/Earth4.ogg
+        3510  assets/www/audio/se/Earth5.ogg
+        7291  assets/www/audio/se/Electrocardiogram.ogg
+        1597  assets/www/audio/se/Equip1.ogg
+        3285  assets/www/audio/se/Equip2.ogg
+        1765  assets/www/audio/se/Evasion1.ogg
+        2200  assets/www/audio/se/Evasion2.ogg
+        5989  assets/www/audio/se/Explosion1.ogg
+        6863  assets/www/audio/se/Explosion2.ogg
+        3675  assets/www/audio/se/Fall.ogg
+        3576  assets/www/audio/se/Fire1.ogg
+        5069  assets/www/audio/se/Fire2.ogg
+        4442  assets/www/audio/se/Fire3.ogg
+        3120  assets/www/audio/se/Flash1.ogg
+        6280  assets/www/audio/se/Flash2.ogg
+        7689  assets/www/audio/se/Fog blowing hand spray.ogg
+        6364  assets/www/audio/se/Footstep-high.ogg
+        7210  assets/www/audio/se/Footstep-low.ogg
+       10879  assets/www/audio/se/Footsteps and surifeet.ogg
+        6741  assets/www/audio/se/Frog.ogg
+       61732  assets/www/audio/se/Goku 1.ogg
+       61954  assets/www/audio/se/Goku 2.ogg
+       69800  assets/www/audio/se/Goku 3.ogg
+       30447  assets/www/audio/se/Growl.ogg
+        2755  assets/www/audio/se/Gun1.ogg
+        4470  assets/www/audio/se/Gun2.ogg
+        3183  assets/www/audio/se/Hammer.ogg
+        2517  assets/www/audio/se/Heal1.ogg
+        3985  assets/www/audio/se/Heal2.ogg
+        4611  assets/www/audio/se/Heal3.ogg
+       12816  assets/www/audio/se/Heartbeat.ogg
+       25370  assets/www/audio/se/Horn.ogg
+        6341  assets/www/audio/se/Horse.ogg
+        2127  assets/www/audio/se/Ice1.ogg
+        3278  assets/www/audio/se/Ice2.ogg
+        2931  assets/www/audio/se/Ice3.ogg
+        7887  assets/www/audio/se/Ice4.ogg
+        4632  assets/www/audio/se/Ice5.ogg
+       37317  assets/www/audio/se/Insects and baglais.ogg
+        4888  assets/www/audio/se/Insert 2.ogg
+        4269  assets/www/audio/se/Insert.ogg
+      124726  assets/www/audio/se/Intense Fellow 1.ogg
+      129362  assets/www/audio/se/Intense Fellow 2.ogg
+        3385  assets/www/audio/se/Item1.ogg
+        4574  assets/www/audio/se/Item2.ogg
+        4708  assets/www/audio/se/Item3.ogg
+      293141  assets/www/audio/se/Japanese_School_Bell02-01.ogg
+      172168  assets/www/audio/se/Japanese_School_Bell02-02.ogg
+      108845  assets/www/audio/se/Japanese_School_Bell02-03.ogg
+      202201  assets/www/audio/se/Japanese_School_Bell02-04.ogg
+      125865  assets/www/audio/se/Japanese_School_Bell02-05.ogg
+       87286  assets/www/audio/se/Japanese_School_Bell02-06.ogg
+      305865  assets/www/audio/se/Japanese_School_Bell02-07.ogg
+      181488  assets/www/audio/se/Japanese_School_Bell02-08.ogg
+      112596  assets/www/audio/se/Japanese_School_Bell02-09.ogg
+      215973  assets/www/audio/se/Japanese_School_Bell02-10.ogg
+      132883  assets/www/audio/se/Japanese_School_Bell02-11.ogg
+       90244  assets/www/audio/se/Japanese_School_Bell02-12.ogg
+       27272  assets/www/audio/se/Jingle 1.ogg
+       43919  assets/www/audio/se/Jingle 2.ogg
+        1272  assets/www/audio/se/Jump1.ogg
+        1516  assets/www/audio/se/Jump2.ogg
+         897  assets/www/audio/se/Key.ogg
+  ... and 6501 more
