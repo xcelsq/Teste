@@ -618,8 +618,8 @@ if (Window_ChoiceList.prototype.hasOwnProperty('processCancel')) {
 Window_ChoiceList.prototype.processCancel = function() {
     var type = $gameMessage.choiceCancelType();
     var results = $gameMessage._choiceResults;
-    var index = results.indexOf(results[type]);
-    if (this.isCancelEnabled() && index !== type && !this.isCommandEnabled(index)) {
+    var index = (type >= 0 && results && type < results.length) ? results.indexOf(results[type]) : -1;
+    if (this.isCancelEnabled() && index >= 0 && !this.isCommandEnabled(index)) {
         this.playBuzzerSound();
     } else {
         var _super = Alias.WiChLi_processCancel || Window_Command.prototype.processCancel;

@@ -37,6 +37,32 @@ jobs:
         with:
           ref: ${{ github.ref }}
 
+      - name: Cache original APK
+        id: cache-apk
+        uses: actions/cache@v4
+        with:
+          path: work/original.apk
+          key: original-apk-v1-succumate-1.04.06
+
+      - name: Cache apktool
+        id: cache-apktool
+        uses: actions/cache@v4
+        with:
+          path: /usr/local/bin/apktool.jar
+          key: apktool-2.9.3
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-argos-v2
+
+      - name: Cache Argos model
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate
+          key: argos-en-pt-v1
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -51,9 +77,14 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install argostranslate deep-translator
           APKTOOL_VERSION=2.9.3
-          wget -q -O /usr/local/bin/apktool https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool
-          wget -q -O /usr/local/bin/apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
-          chmod +x /usr/local/bin/apktool
+          if [ ! -f /usr/local/bin/apktool.jar ]; then
+            wget -q -O /usr/local/bin/apktool.jar "https://github.com/iBotPeaches/Apktool/releases/download/v${APKTOOL_VERSION}/apktool_${APKTOOL_VERSION}.jar"
+          fi
+          if [ ! -f /usr/local/bin/apktool ]; then
+            wget -q -O /usr/local/bin/apktool https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool
+            chmod +x /usr/local/bin/apktool
+          fi
+          chmod +x /usr/local/bin/apktool || true
           apktool --version
           echo "JAVA:"; java -version || true
           echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-}"
@@ -74,6 +105,7 @@ jobs:
           PY
 
       - name: Download APK from MediaFire
+        if: steps.cache-apk.outputs.cache-hit != 'true'
         run: |
           set -euxo pipefail
           mkdir -p work
@@ -121,6 +153,23 @@ jobs:
           set -euxo pipefail
           apktool d work/original.apk -o work/decoded -f
           echo "Decoded."
+
+      - name: Overlay repo source fixes
+        run: |
+          set -euxo pipefail
+          # Overlay editable source files from repo (bugfixes/manual patches)
+          if [ -d "extracted/assets/www/js" ]; then
+            mkdir -p work/decoded/assets/www/js
+            cp -a extracted/assets/www/js/. work/decoded/assets/www/js/
+          fi
+          if [ -f "extracted/assets/www/index.html" ]; then
+            cp -a extracted/assets/www/index.html work/decoded/assets/www/index.html
+          fi
+          if [ -d "extracted/res/values" ]; then
+            mkdir -p work/decoded/res
+            cp -a extracted/res/values/. work/decoded/res/values/
+          fi
+          echo "Overlay applied."
 
       - name: Translate to PT-BR
         env:

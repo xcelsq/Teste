@@ -1057,6 +1057,44 @@ def translate_plugins_js(decoded_dir):
 # Main
 # -------------------------
 
+def apply_bugfixes(decoded_dir):
+    """Apply known bugfixes to game JS."""
+    www = Path(decoded_dir) / "assets" / "www"
+    # Fix MPP_ChoiceEX processCancel crash when cancel type is -1/-2
+    p = www / "js" / "plugins" / "MPP_ChoiceEX.js"
+    if p.exists():
+        text = p.read_text(encoding='utf-8', errors='ignore')
+        old = """Window_ChoiceList.prototype.processCancel = function() {
+    var type = $gameMessage.choiceCancelType();
+    var results = $gameMessage._choiceResults;
+    var index = results.indexOf(results[type]);
+    if (this.isCancelEnabled() && index !== type && !this.isCommandEnabled(index)) {
+        this.playBuzzerSound();
+    } else {
+        var _super = Alias.WiChLi_processCancel || Window_Command.prototype.processCancel;
+        _super.apply(this, arguments);
+    }
+};"""
+        new = """Window_ChoiceList.prototype.processCancel = function() {
+    var type = $gameMessage.choiceCancelType();
+    var results = $gameMessage._choiceResults;
+    var index = (type >= 0 && results && type < results.length) ? results.indexOf(results[type]) : -1;
+    if (this.isCancelEnabled() && index >= 0 && !this.isCommandEnabled(index)) {
+        this.playBuzzerSound();
+    } else {
+        var _super = Alias.WiChLi_processCancel || Window_Command.prototype.processCancel;
+        _super.apply(this, arguments);
+    }
+};"""
+        if old in text:
+            p.write_text(text.replace(old, new), encoding='utf-8')
+            print("  BUGFIX: MPP_ChoiceEX.js processCancel guard applied")
+        elif "type >= 0 && results && type < results.length" in text:
+            print("  BUGFIX: MPP_ChoiceEX.js already patched")
+        else:
+            print("  BUGFIX: MPP_ChoiceEX.js pattern not found (skipped)")
+
+
 def process_all(decoded_dir, only, save=True, skip_js=False):
     """Process all translatable files. If save=False, modifies in-memory only (for collection pass)."""
     def should(name):
@@ -1209,6 +1247,11 @@ def process_all(decoded_dir, only, save=True, skip_js=False):
         print('  JS targeted...')
         translate_js_targeted(decoded_dir)
         translate_plugins_js(decoded_dir)
+
+    # Bugfixes (always apply when saving)
+    if save:
+        print('  Applying bugfixes...')
+        apply_bugfixes(decoded_dir)
 
 
 def main():
