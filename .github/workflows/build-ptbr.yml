@@ -157,17 +157,21 @@ jobs:
       - name: Overlay repo source fixes
         run: |
           set -euxo pipefail
-          # Overlay editable source files from repo (bugfixes/manual patches)
+          # Overlay editable source files from repo (bugfixes/manual translations)
           if [ -d "extracted/assets/www/js" ]; then
             mkdir -p work/decoded/assets/www/js
             cp -a extracted/assets/www/js/. work/decoded/assets/www/js/
           fi
+          if [ -d "extracted/assets/www/data" ]; then
+            mkdir -p work/decoded/assets/www/data
+            cp -a extracted/assets/www/data/. work/decoded/assets/www/data/
+          fi
           if [ -f "extracted/assets/www/index.html" ]; then
             cp -a extracted/assets/www/index.html work/decoded/assets/www/index.html
           fi
-          if [ -d "extracted/res/values" ]; then
+          if [ -d "extracted/res" ]; then
             mkdir -p work/decoded/res
-            cp -a extracted/res/values/. work/decoded/res/values/
+            cp -a extracted/res/. work/decoded/res/
           fi
           echo "Overlay applied."
 
@@ -176,7 +180,10 @@ jobs:
           ENGINE: ${{ github.event.inputs.engine || 'argos' }}
         run: |
           set -euxo pipefail
-          python3 tools/translate_game.py work/decoded --engine "$ENGINE"
+          # Apply bugfixes/UI patches (no MT)
+          python3 tools/translate_game.py work/decoded --engine none --only system,actors,android,html,js
+          # Translate remaining big text (CommonEvents/Maps/Troops) with MT
+          python3 tools/translate_game.py work/decoded --engine "$ENGINE" --only maps,common,troops
           echo "Translation done."
 
       - name: Rebuild APK

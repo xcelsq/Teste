@@ -213,6 +213,10 @@ def translate_plain(text):
     if stripped in GLOSSARY and text.strip() == text:
         _cache[text] = GLOSSARY[stripped]
         return _cache[text]
+    # logic string overrides (must be consistent across 111/122/etc)
+    if stripped in LOGIC_STRING_OVERRIDES and text.strip() == text:
+        _cache[text] = LOGIC_STRING_OVERRIDES[stripped]
+        return _cache[text]
 
     if _collect_mode:
         _collected.append(text)
@@ -399,6 +403,32 @@ def split_choice_condition(text):
 MANUAL_TEXT_OVERRIDES = {
     r"\>\>Select difficulty\n [←] Easy   - Easy quota. Plenty of time.\n [→] Normal - Challenging quota. Normal difficulty.\^\n \C[14]Use the arrow keys to select difficulty!\^":
         r"\>\>Selecione a dificuldade\n [←] Fácil   - Cota fácil. Mais tempo.\n [→] Normal - Cota desafiadora. Dificuldade normal.\^\n \C[14]Use as setas para selecionar a dificuldade!\^",
+}
+
+# Logic strings used in variables/comparisons (must stay consistent)
+LOGIC_STRING_OVERRIDES = {
+    "Nymphomaniac": "Ninfomaníaca",
+    "Submissive": "Submissa",
+    "Submission": "Submissa",
+    "Perverted": "Pervertida",
+    "No Data": "Sem Dados",
+    "Rock Bullet": "Rock Bullet",
+    "Soul Vanish": "Soul Vanish",
+    "Time Delay": "Time Delay",
+    "Shield": "Shield",
+    "Reflector": "Reflector",
+    "Healing": "Healing",
+    "Male": "Masculino",
+    "Living alone": "Mora sozinho",
+    "Spoke to themselves": "Falou sozinho",
+    "Talked to a visitor": "Falou com visitante",
+    "Private Tutoring Session": "Aula Particular",
+    "Nanjou Masturbating": "Nanjou se masturbando",
+    "Satou": "Satou",
+    "Nanjou": "Nanjou",
+    "Kagami": "Kagami",
+    "Store Clerk": "Atendente da Loja",
+    "Outdoor Couple": "Casal ao Ar Livre",
 }
 
 def translate_text(text):
@@ -597,6 +627,55 @@ def wrap_text_line(text, max_len=58):
 
     return wrap_plain_body(text, max_len)
 
+def translate_script_string(val):
+    """Translate a JS string literal value like '"Hello"' or "'Hello'"."""
+    if not isinstance(val, str) or not val:
+        return val
+    # common forms: "text" or 'text' (the value itself includes quotes)
+    m = re.match(r'^(\s*")(.+)("\s*)$', val, re.DOTALL)
+    if m:
+        inner = m.group(2)
+        # unescape basic JS escapes for translation, but keep it simple
+        translated = translate_text(inner)
+        return m.group(1) + translated + m.group(3)
+    m = re.match(r"^(\s*')(.+)('\s*)$", val, re.DOTALL)
+    if m:
+        inner = m.group(2)
+        translated = translate_text(inner)
+        return m.group(1) + translated + m.group(3)
+    # Sometimes it's a bare string or expression; only translate if it looks like plain text
+    if re.search(r'[A-Za-z]{3,}', val) and not re.search(r'[(){}\[\]=<>!&|+\-*/]', val):
+        return translate_text(val)
+    return val
+
+
+def translate_plugin_command(cmd_str):
+    """Translate visible text in known plugin commands."""
+    if not isinstance(cmd_str, str) or not cmd_str:
+        return cmd_str
+
+    # D_TEXT <text> <size>  OR D_TEXT <text>
+    m = re.match(r'^(D_TEXT\s+)(.*)$', cmd_str, re.DOTALL)
+    if m:
+        prefix = m.group(1)
+        rest = m.group(2)
+        # last token might be font size (number) - keep it
+        mm = re.match(r'^(.*?)(\s+\d+)\s*$', rest)
+        if mm:
+            text_part = mm.group(1)
+            suffix = mm.group(2)
+            return prefix + translate_text(text_part) + suffix
+        return prefix + translate_text(rest)
+
+    # ShowInfo <text>
+    m = re.match(r'^(ShowInfo\s+)(.*)$', cmd_str, re.DOTALL)
+    if m:
+        return m.group(1) + translate_text(m.group(2))
+
+    # addLog <text/var> - skip (usually \v[n])
+    return cmd_str
+
+
 def translate_event_command(cmd):
     code = cmd.get('code')
     params = cmd.get('parameters', [])
@@ -617,6 +696,29 @@ def translate_event_command(cmd):
     # 405 - Scrolling text line
     elif code == 405 and len(params) >= 1 and isinstance(params[0], str):
         params[0] = translate_text(params[0])
+
+    # 122 - Control Variables: operand 4 = script (can contain display strings)
+    elif code == 122 and len(params) >= 5 and params[3] == 4 and isinstance(params[4], str):
+        val = params[4]
+        # only translate if it contains readable text (not pure code)
+        if re.search(r'[A-Za-z]{3,}', val):
+            params[4] = translate_script_string(val)
+
+    # 356 - Plugin Command (D_TEXT, ShowInfo, etc.)
+    elif code == 356 and len(params) >= 1 and isinstance(params[0], str):
+        params[0] = translate_plugin_command(params[0])
+
+    # 111 - Conditional Branch (script type 12 may compare string values)
+    elif code == 111 and len(params) >= 2 and params[0] == 12 and isinstance(params[1], str):
+        script = params[1]
+        # Translate quoted string literals inside script comparisons to stay consistent
+        def _repl_strlit(m):
+            quote = m.group(1)
+            inner = m.group(2)
+            if re.search(r'[A-Za-z]{3,}', inner):
+                return quote + translate_text(inner) + quote
+            return m.group(0)
+        params[1] = re.sub(r"(['\"])([A-Za-z][A-Za-z0-9 !?,.'-]{2,})\1", _repl_strlit, script)
 
     # 320 - Change Actor Name
     elif code == 320 and len(params) >= 2 and isinstance(params[1], str):
