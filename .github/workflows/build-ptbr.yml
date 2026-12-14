@@ -182,8 +182,8 @@ jobs:
           set -euxo pipefail
           # Apply bugfixes/UI patches (no MT)
           python3 tools/translate_game.py work/decoded --engine none --only system,actors,android,html,js
-          # Translate remaining big text (CommonEvents/Maps/Troops) with MT
-          python3 tools/translate_game.py work/decoded --engine "$ENGINE" --only maps,common,troops
+          # Translate remaining big text (Maps/Troops for now; CommonEvents curated in repo)
+          python3 tools/translate_game.py work/decoded --engine "$ENGINE" --only maps,troops
           echo "Translation done."
 
       - name: Rebuild APK
