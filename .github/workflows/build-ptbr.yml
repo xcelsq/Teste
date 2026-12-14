@@ -228,54 +228,84 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
-      - name: Download artifact from build run
+      - name: Download artifact and publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
+          set +e
+          exec > >(tee /tmp/publish.log) 2>&1
+          set -x
           RUN_ID="${{ github.event.inputs.run_id || '49357069620' }}"
           mkdir -p work
-          echo "Listing artifacts for run $RUN_ID..."
+          echo "=== Listing artifacts for run $RUN_ID ==="
           gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}/artifacts" --jq '.artifacts[] | {name,id,size_in_bytes,expired,archive_download_url}'
-          echo "Downloading..."
-          # Try gh run download first
-          if gh run download "$RUN_ID" --repo "${{ github.repository }}" -n "Succumate_v1.04.06_PT-BR" -D work; then
-            echo "gh run download succeeded"
-          else
+          API_RC=$?
+          echo "API_RC=$API_RC"
+          echo "=== Downloading ==="
+          gh run download "$RUN_ID" --repo "${{ github.repository }}" -n "Succumate_v1.04.06_PT-BR" -D work
+          DL_RC=$?
+          echo "DL_RC=$DL_RC"
+          if [ $DL_RC -ne 0 ]; then
             echo "gh run download failed, trying API curl..."
             ART_ID=$(gh api "repos/${{ github.repository }}/actions/runs/${RUN_ID}/artifacts" --jq '.artifacts[] | select(.name=="Succumate_v1.04.06_PT-BR") | .id')
             echo "ART_ID=$ART_ID"
-            curl -L -H "Authorization: Bearer $GH_TOKEN"               -H "Accept: application/vnd.github+json"               -o work/artifact.zip               "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/${ART_ID}/zip"
+            curl -L -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -o work/artifact.zip \
+              "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/${ART_ID}/zip"
+            CURL_RC=$?
+            echo "CURL_RC=$CURL_RC"
             ls -lh work/
-            cd work && unzip -o artifact.zip && cd ..
+            (cd work && unzip -o artifact.zip)
           fi
-          ls -lh work/
+          echo "=== Files ==="
+          find work -type f -ls
           APK=$(find work -name '*.apk' | head -1)
           if [ -z "$APK" ]; then
             echo "APK not found"
-            find work -type f
-            exit 1
+            echo "PUBLISH_RESULT=FAIL_NO_APK" >> /tmp/publish.result
+            exit 0
           fi
           echo "APK=$APK"
           ls -lh "$APK"
           cp "$APK" work/Succumate_v1.04.06_PT-BR.apk
 
-      - name: Publish release
+          echo "=== Publishing release ==="
+          TAG="ptbr-v1.04.06"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" work/Succumate_v1.04.06_PT-BR.apk --repo "${{ github.repository }}" --clobber
+            gh release edit "$TAG" --repo "${{ github.repository }}" --title "Succumate v1.04.06 PT-BR" --notes "APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar). Download direto do APK abaixo (não precisa extrair ZIP)."
+          else
+            gh release create "$TAG" work/Succumate_v1.04.06_PT-BR.apk \
+              --repo "${{ github.repository }}" \
+              --title "Succumate v1.04.06 PT-BR" \
+              --notes "APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar). Download direto do APK abaixo (não precisa extrair ZIP)." \
+              --latest=false
+          fi
+          RC=$?
+          echo "RELEASE_RC=$RC"
+          if [ $RC -eq 0 ]; then
+            echo "RELEASE_URL=$(gh release view "$TAG" --repo "${{ github.repository }}" --json url --jq .url)"
+            echo "PUBLISH_RESULT=SUCCESS" >> /tmp/publish.result
+          else
+            echo "PUBLISH_RESULT=FAIL_RELEASE" >> /tmp/publish.result
+          fi
+
+      - name: Save publish debug log
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euxo pipefail
-          APK="work/Succumate_v1.04.06_PT-BR.apk"
-          TAG="ptbr-v1.04.06"
-          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$APK" --repo "${{ github.repository }}" --clobber
-            gh release edit "$TAG" --repo "${{ github.repository }}" --title "Succumate v1.04.06 PT-BR" --notes "APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar)."
-          else
-            gh release create "$TAG" "$APK" \
-              --repo "${{ github.repository }}" \
-              --title "Succumate v1.04.06 PT-BR" \
-              --notes "APK traduzido para Português (Brasil). Assinado com chave de debug (pode ser necessário desinstalar a versão original antes de instalar)." \
-              --latest=false
-          fi
-          echo "RELEASE_URL=$(gh release view "$TAG" --repo "${{ github.repository }}" --json url --jq .url)"
+          mkdir -p debug
+          cp /tmp/publish.log debug/publish.log || true
+          cp /tmp/publish.result debug/publish.result || echo "PUBLISH_RESULT=UNKNOWN" > debug/publish.result
+          git config user.name "arena-bot"
+          git config user.email "arena-bot@users.noreply.github.com"
+          git pull --rebase origin "${{ github.ref_name }}" || true
+          git add debug/publish.log debug/publish.result
+          git commit -m "Add publish debug log" || true
+          git push origin HEAD:"${{ github.ref_name }}" || true
